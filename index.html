@@ -1,0 +1,4258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="ClearScan Studio — สแกนเอกสารจากภาพถ่ายมือถือให้ขาวสะอาดคมชัดไร้เงาดำและไร้ลายน้ำ ประมวลผลในเครื่อง 100% ด้วย HTML5 Canvas" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none';" />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ClearScan" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <title>ClearScan Studio — สแกนเอกสารไร้เงาดำ 100% ออฟไลน์</title>
+  <style>
+    :root {
+      --bg-base: #0a0b0e;
+      --bg-surface: #12141a;
+      --bg-elevated: #181b23;
+      --bg-hover: #1f232e;
+      --bg-stage: #07080a;
+
+      --gold-100: #f6ead2;
+      --gold-200: #ead3a6;
+      --gold-300: #d8b878;
+      --gold-400: #c39e58;
+      --gold-500: #9d7a3b;
+      --gold-tint: rgba(216, 184, 120, 0.12);
+      --gold-tint-strong: rgba(216, 184, 120, 0.22);
+
+      --text-primary: #f3efe6;
+      --text-secondary: #a5a095;
+      --text-muted: #6e6a61;
+
+      --border-subtle: rgba(216, 184, 120, 0.13);
+      --border-strong: rgba(216, 184, 120, 0.34);
+      --border-neutral: rgba(255, 255, 255, 0.08);
+
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.1);
+      --emerald-border: rgba(52, 211, 153, 0.28);
+      --danger: #e57373;
+      --danger-bg: rgba(229, 115, 115, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --shadow-panel: 0 12px 36px rgba(0, 0, 0, 0.55);
+      --shadow-gold: 0 8px 24px rgba(195, 158, 88, 0.22);
+
+      --font-sans: 'Sukhumvit Set', 'Thonburi', 'Noto Sans Thai', 'Sarabun', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --header-h: 62px;
+      --filmstrip-h: 112px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--gold-300);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(216, 184, 120, 0.08), transparent 70%),
+        var(--bg-base);
+    }
+
+    /* Top Header */
+    .topbar {
+      min-height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      background: rgba(18, 20, 26, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(216, 184, 120, 0.2), rgba(157, 122, 59, 0.08));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(246, 234, 210, 0.2);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      color: var(--gold-100);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-base);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .step-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .step-tab .step-num {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+    }
+
+    .step-tab.active {
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+      color: #13110c;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .step-tab.active .step-num {
+      background: rgba(19, 17, 12, 0.2);
+      color: #13110c;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .privacy-badge svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .privacy-badge:hover {
+      background: rgba(52, 211, 153, 0.16);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-200) 0%, var(--gold-300) 48%, var(--gold-400) 100%);
+      color: #14110b;
+      box-shadow: var(--shadow-gold), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-surface {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-primary);
+    }
+
+    .btn-surface:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline-gold {
+      background: var(--gold-tint);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-200);
+    }
+
+    .btn-outline-gold:hover:not(:disabled) {
+      background: var(--gold-tint-strong);
+    }
+
+    .btn-ghost {
+      color: var(--text-secondary);
+      padding: 0 10px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-lg {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Main Content Container */
+    .main-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Empty / Landing State */
+    .landing-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      overflow-y: auto;
+    }
+
+    .landing-card {
+      width: 100%;
+      max-width: 740px;
+      background: linear-gradient(180deg, rgba(24, 27, 35, 0.94), rgba(16, 18, 24, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 36px 32px 30px;
+      box-shadow: var(--shadow-panel);
+      text-align: center;
+    }
+
+    .landing-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 12px;
+    }
+
+    .landing-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.6vw, 31px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.28;
+    }
+
+    .landing-desc {
+      margin: 0 auto 26px;
+      max-width: 560px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed rgba(216, 184, 120, 0.36);
+      border-radius: var(--radius-lg);
+      padding: 34px 22px;
+      background: rgba(10, 11, 14, 0.58);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .dropzone.drag-over {
+      border-color: var(--gold-200);
+      background: rgba(216, 184, 120, 0.1);
+      transform: scale(1.01);
+    }
+
+    .dropzone-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--gold-tint);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--gold-200);
+    }
+
+    .dropzone-heading {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 5px;
+    }
+
+    .dropzone-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+    }
+
+    .landing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .feature-item {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .feature-item-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-200);
+      margin: 0 0 3px;
+    }
+
+    .feature-item-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Studio Workspace */
+    .studio-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .studio-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Center Canvas Stage */
+    .stage-column {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-stage);
+      position: relative;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(18, 20, 26, 0.72);
+      border-bottom: 1px solid var(--border-neutral);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-200);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .stage-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.active {
+      background: var(--gold-tint-strong);
+      border-color: var(--gold-300);
+      color: var(--gold-100);
+    }
+
+    .viewport-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 18px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Crop Stage Canvas */
+    #cropCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 6px;
+    }
+
+    /* Floating Magnifier Loupe */
+    .loupe {
+      position: absolute;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-300);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 0 3px rgba(10, 11, 14, 0.85);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 30;
+      background: #000;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+
+    .loupe.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #loupeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .loupe-label {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(10, 11, 14, 0.82);
+      color: var(--gold-200);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* Enhance & Before/After Stage */
+    .compare-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      touch-action: none;
+      background: #1a1c22;
+    }
+
+    .compare-stage canvas {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100dvh - var(--header-h) - var(--filmstrip-h) - 104px);
+      width: auto;
+      height: auto;
+    }
+
+    #beforeLayer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #beforeCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--gold-200);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-200), var(--gold-400));
+      color: #14110b;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(10, 11, 14, 0.6);
+      pointer-events: auto;
+      cursor: ew-resize;
+      touch-action: none;
+    }
+
+    .compare-tag {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(10, 11, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      pointer-events: none;
+      z-index: 7;
+      backdrop-filter: blur(6px);
+    }
+
+    .compare-tag.left { left: 12px; }
+    .compare-tag.right { right: 12px; color: var(--gold-200); border-color: var(--border-strong); }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 20, 26, 0.88);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      pointer-events: none;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      z-index: 8;
+    }
+
+    /* Right Inspector Panel */
+    .inspector {
+      width: 332px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+      gap: 18px;
+    }
+
+    .panel-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+
+    .section-value {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-base);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--gold-tint-strong);
+      color: var(--gold-100);
+      border: 1px solid var(--border-strong);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Filter Mode Cards */
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-neutral);
+      text-align: left;
+      width: 100%;
+    }
+
+    .filter-card:hover {
+      background: var(--bg-hover);
+      border-color: rgba(216, 184, 120, 0.25);
+    }
+
+    .filter-card.active {
+      background: linear-gradient(135deg, rgba(216, 184, 120, 0.16), rgba(195, 158, 88, 0.06));
+      border-color: var(--gold-300);
+      box-shadow: inset 0 1px 0 rgba(246, 234, 210, 0.12);
+    }
+
+    .filter-swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .swatch-magic {
+      background: linear-gradient(135deg, #ffffff 55%, #2563eb 55%, #2563eb 78%, #dc2626 78%);
+      color: #0f172a;
+    }
+
+    .swatch-bw {
+      background: linear-gradient(135deg, #ffffff 50%, #111111 50%);
+    }
+
+    .swatch-gray {
+      background: linear-gradient(135deg, #f3f4f6 35%, #9ca3af 65%, #374151 100%);
+    }
+
+    .swatch-orig {
+      background: linear-gradient(135deg, #e7dcc8 0%, #b49a74 100%);
+    }
+
+    .filter-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .filter-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .filter-card.active .filter-name {
+      color: var(--gold-100);
+    }
+
+    .filter-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* Champagne Range Slider */
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-neutral);
+    }
+
+    input[type="range"].gold-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].gold-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-400));
+      border: 2px solid #14110b;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    input[type="range"].gold-range::-moz-range-thumb {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-400));
+      border: 2px solid #14110b;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .divider-line {
+      height: 1px;
+      background: var(--border-neutral);
+      margin: 2px 0;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Bottom Multi-Page Filmstrip */
+    .filmstrip-bar {
+      min-height: calc(var(--filmstrip-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      flex-shrink: 0;
+      background: rgba(16, 18, 24, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      z-index: 15;
+    }
+
+    .filmstrip-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-right: 12px;
+      border-right: 1px solid var(--border-neutral);
+    }
+
+    .filmstrip-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filmstrip-add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filmstrip-track {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(216, 184, 120, 0.3) transparent;
+    }
+
+    .page-card {
+      position: relative;
+      width: 68px;
+      height: 86px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-neutral);
+      overflow: hidden;
+      cursor: grab;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .page-card:active {
+      cursor: grabbing;
+    }
+
+    .page-card.active {
+      border-color: var(--gold-300);
+      box-shadow: 0 0 0 2px rgba(216, 184, 120, 0.25);
+    }
+
+    .page-card.dragging {
+      opacity: 0.4;
+      transform: scale(0.95);
+    }
+
+    .page-card.drag-target {
+      border-color: var(--gold-100);
+      transform: translateX(4px);
+    }
+
+    .page-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .page-num-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: rgba(10, 11, 14, 0.84);
+      color: var(--gold-200);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-del-btn {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(10, 11, 14, 0.82);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .page-card:hover .page-del-btn,
+    .page-card.active .page-del-btn {
+      opacity: 1;
+    }
+
+    .page-del-btn:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .page-move-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-neutral);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 8, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-neutral);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--gold-100);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+    }
+
+    /* Camera Modal */
+    .camera-modal {
+      max-width: 720px;
+    }
+
+    .camera-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 60dvh;
+      background: #000;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .camera-guide {
+      position: absolute;
+      inset: 8%;
+      border: 1.5px dashed rgba(216, 184, 120, 0.72);
+      border-radius: 8px;
+      pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25);
+    }
+
+    .camera-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .shutter-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-400));
+      border: 4px solid var(--bg-surface);
+      box-shadow: 0 0 0 2px var(--gold-300), var(--shadow-gold);
+      display: grid;
+      place-items: center;
+      color: #14110b;
+    }
+
+    .shutter-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Privacy Info List */
+    .security-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .security-list li {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-neutral);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .security-list strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* Progress Overlay */
+    .progress-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+    }
+
+    .progress-card {
+      width: min(360px, 90vw);
+      padding: 24px 22px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      text-align: center;
+      box-shadow: var(--shadow-panel);
+    }
+
+    .progress-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-100);
+      margin: 0 0 6px;
+    }
+
+    .progress-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-400), var(--gold-200));
+      transition: width 0.15s ease;
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      bottom: calc(var(--filmstrip-h) + 14px);
+      left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(24, 27, 35, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      animation: toastIn 0.2s ease;
+    }
+
+    .toast.error {
+      border-color: rgba(229, 115, 115, 0.55);
+      color: #fecaca;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 920px) {
+      :root {
+        --header-h: 56px;
+        --filmstrip-h: 96px;
+      }
+
+      .topbar {
+        padding: 0 12px;
+      }
+
+      .brand-sub,
+      .privacy-text-full {
+        display: none;
+      }
+
+      .privacy-text-short {
+        display: inline !important;
+      }
+
+      .studio-body {
+        flex-direction: column;
+      }
+
+      .stage-column {
+        flex: 1 1 54%;
+      }
+
+      .inspector {
+        width: 100%;
+        flex: 0 0 auto;
+        max-height: 40dvh;
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+        padding: 12px 14px;
+        gap: 12px;
+      }
+
+      .filter-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+
+      .filter-card {
+        padding: 8px 9px;
+        gap: 8px;
+      }
+
+      .filter-swatch {
+        width: 28px;
+        height: 28px;
+      }
+
+      .filter-desc {
+        display: none;
+      }
+
+      .compare-stage canvas {
+        max-height: 100%;
+        max-width: 100%;
+      }
+
+      .feature-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-card {
+        padding: 24px 18px;
+      }
+
+      .page-card {
+        width: 56px;
+        height: 72px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        gap: 8px;
+        padding: 0 10px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+
+      .brand-title {
+        font-size: 14.5px;
+      }
+
+      .topbar-right {
+        gap: 6px;
+      }
+
+      .privacy-badge {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+
+      .privacy-text-short {
+        display: none !important;
+      }
+
+      #btnTopExportPdf {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+
+      .topbar-center {
+        display: none;
+      }
+
+      .mobile-step-bar {
+        display: flex !important;
+      }
+
+      .stage-toolbar {
+        padding: 6px 10px;
+        gap: 6px;
+      }
+
+      .stage-meta {
+        font-size: 11.5px;
+      }
+
+      #stageDimensions {
+        display: none;
+      }
+
+      .icon-btn {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .viewport-wrap {
+        padding: 10px;
+      }
+
+      .stage-hint {
+        display: none;
+      }
+
+      .compare-tag {
+        top: 6px;
+        padding: 2px 7px;
+        font-size: 9.5px;
+      }
+
+      .compare-tag.left { left: 6px; }
+      .compare-tag.right { right: 6px; }
+
+      .page-move-bar {
+        display: none;
+      }
+    }
+
+    .privacy-text-short {
+      display: none;
+    }
+
+    .mobile-step-bar {
+      display: none;
+      justify-content: center;
+      padding: 6px 12px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-neutral);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8cfa0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3"/>
+            <path d="M16 4h3a1 1 0 0 1 1 1v3"/>
+            <path d="M20 16v3a1 1 0 0 1-1 1h-3"/>
+            <path d="M8 20H5a1 1 0 0 1-1-1v-3"/>
+            <rect x="8" y="7" width="8" height="10" rx="1" stroke="#d8b878" fill="rgba(216,184,120,0.16)"/>
+            <line x1="10" y1="10" x2="14" y2="10"/>
+            <line x1="10" y1="13" x2="13" y2="13"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">ClearScan Studio</h1>
+          <span class="brand-sub">Offline Document Scanner</span>
+        </div>
+      </div>
+
+      <div class="topbar-center hidden" id="desktopStepTabs">
+        <div class="step-tabs" role="tablist" aria-label="ขั้นตอนการทำงาน">
+          <button class="step-tab active" id="tabCrop" role="tab" aria-selected="true" type="button">
+            <span class="step-num">1</span> ดัดมุมกระดาษ
+          </button>
+          <button class="step-tab" id="tabEnhance" role="tab" aria-selected="false" type="button">
+            <span class="step-num">2</span> ล้างเงา &amp; ส่งออก
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="privacy-badge" id="btnPrivacyInfo" type="button" title="ตรวจสอบมาตรฐานความปลอดภัยออฟไลน์">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span class="privacy-text-full">ประมวลผลในเครื่อง 100% เอกสารสำคัญไม่รั่วไหล</span>
+          <span class="privacy-text-short">ออฟไลน์ 100%</span>
+        </button>
+
+        <button class="btn btn-gold hidden" id="btnTopExportPdf" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>ส่งออก PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Step Switcher -->
+    <div class="mobile-step-bar hidden" id="mobileStepBar">
+      <div class="step-tabs">
+        <button class="step-tab active" id="mTabCrop" type="button"><span class="step-num">1</span> ดัดมุม</button>
+        <button class="step-tab" id="mTabEnhance" type="button"><span class="step-num">2</span> ล้างเงา &amp; ส่งออก</button>
+      </div>
+    </div>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple class="hidden" />
+    <input type="file" id="cameraFallbackInput" accept="image/jpeg,image/png,image/webp" capture="environment" class="hidden" />
+
+    <!-- Main Area -->
+    <main class="main-container">
+      <!-- Landing / Upload View -->
+      <section class="landing-view" id="landingView" aria-label="อัปโหลดเอกสาร">
+        <div class="landing-card">
+          <div class="landing-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+            Zero-Cloud · HTML5 Canvas Engine · ไร้ลายน้ำ
+          </div>
+          <h2 class="landing-title">สแกนเอกสารจากภาพถ่ายมือถือ<br/>ให้ขาวสะอาดคมชัด ไร้เงาดำ</h2>
+          <p class="landing-desc">
+            ดัดหน้ากระดาษเอียงให้ตั้งฉากด้วย 4-Point Homography และลบเงามือหรือเงาโคมไฟออกอัตโนมัติ
+            โดยคงสีลายเซ็นปากกาน้ำเงินและตรายางไว้อย่างคมชัด ประมวลผลภายในเบราว์เซอร์ทั้งหมด
+          </p>
+
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M12 18v-6"/>
+                <path d="m9 15 3-3 3 3"/>
+              </svg>
+            </div>
+            <p class="dropzone-heading">ลากวางรูปถ่ายเอกสารที่นี่ หรือเลือกจากอุปกรณ์</p>
+            <p class="dropzone-sub">รองรับเฉพาะไฟล์ภาพ JPG, PNG, WebP (ตรวจสอบความปลอดภัยจากโครงสร้างไฟล์) · เลือกได้หลายหน้าพร้อมกัน</p>
+
+            <div class="landing-actions">
+              <button class="btn btn-gold btn-lg" id="btnPickFiles" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                เลือกไฟล์ภาพเอกสาร
+              </button>
+
+              <button class="btn btn-outline-gold btn-lg" id="btnOpenCamera" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                เปิดกล้องถ่ายเอกสาร
+              </button>
+
+              <button class="btn btn-surface btn-lg" id="btnLoadDemo" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                ลองใช้ภาพตัวอย่าง
+              </button>
+            </div>
+          </div>
+
+          <div class="feature-strip">
+            <div class="feature-item">
+              <p class="feature-item-title">1. ดัดหน้ากระดาษ 4 มุม + แว่นขยาย</p>
+              <p class="feature-item-desc">ลากหมุดมุมแม่นยำด้วยแว่นขยายซูม พร้อมคำนวณ Homography ตั้งฉากระดับ A4</p>
+            </div>
+            <div class="feature-item">
+              <p class="feature-item-title">2. ล้างเงาดำ คงสีหมึกลายเซ็น</p>
+              <p class="feature-item-desc">ปรับความสว่างพื้นหลังเฉพาะจุด ลบเงาโคมไฟ/เงามือ คงสีหมึกน้ำเงินและตรายางชัดเจน</p>
+            </div>
+            <div class="feature-item">
+              <p class="feature-item-title">3. รวมหลายหน้าเป็น A4 PDF</p>
+              <p class="feature-item-desc">ลากจัดเรียงหน้า ส่งออก JPG/PNG ความละเอียดสูง หรือ PDF A4 ไร้ลายน้ำ 100%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Studio Editor View -->
+      <section class="studio-view hidden" id="studioView" aria-label="พื้นที่สแกนและปรับแต่งเอกสาร">
+        <div class="studio-body">
+          <!-- Center Canvas Stage -->
+          <div class="stage-column">
+            <div class="stage-toolbar">
+              <div class="stage-meta">
+                <span class="stage-pill" id="stagePageBadge">หน้า 1 / 1</span>
+                <span id="stageDimensions">—</span>
+              </div>
+              <div class="stage-quick-actions">
+                <button class="icon-btn" id="btnRotateCCW" type="button" title="หมุนซ้าย 90 องศา">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                  </svg>
+                  <span>-90°</span>
+                </button>
+                <button class="icon-btn" id="btnRotateCW" type="button" title="หมุนขวา 90 องศา">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                  </svg>
+                  <span>+90°</span>
+                </button>
+                <button class="icon-btn hidden" id="btnToggleSplit" type="button" title="เปิด/ปิดแถบเทียบก่อนและหลังล้างเงา">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/>
+                  </svg>
+                  <span>เทียบก่อน/หลัง</span>
+                </button>
+                <button class="icon-btn hidden" id="btnHoldOriginal" type="button" title="กดค้างเพื่อดูภาพต้นฉบับดัดตรง">
+                  <span>กดค้างดูต้นฉบับ</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Stage Viewport -->
+            <div class="viewport-wrap" id="viewportWrap">
+              <!-- Stage 1: 4-Point Crop Canvas -->
+              <canvas id="cropCanvas"></canvas>
+              <div class="loupe" id="loupe" aria-hidden="true">
+                <canvas id="loupeCanvas" width="276" height="276"></canvas>
+                <span class="loupe-label" id="loupeLabel">มุมซ้ายบน</span>
+              </div>
+
+              <!-- Stage 2: Enhanced + Before/After Split Comparison -->
+              <div class="compare-stage hidden" id="compareStage">
+                <canvas id="afterCanvas"></canvas>
+                <div id="beforeLayer">
+                  <canvas id="beforeCanvas"></canvas>
+                </div>
+                <div class="compare-divider" id="compareDivider">
+                  <div class="compare-knob" id="compareKnob" aria-label="ลากเพื่อเทียบก่อนและหลังล้างเงา">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/>
+                    </svg>
+                  </div>
+                </div>
+                <span class="compare-tag left" id="tagBefore">ก่อนล้างเงา</span>
+                <span class="compare-tag right" id="tagAfter">หลังล้างเงา</span>
+              </div>
+
+              <div class="stage-hint" id="stageHint">ลากหมุดมุมทั้ง 4 จุดให้ครอบขอบกระดาษ (มีแว่นขยายซูมอัตโนมัติ)</div>
+            </div>
+          </div>
+
+          <!-- Right Inspector Sidebar -->
+          <aside class="inspector" aria-label="เครื่องมือปรับแต่งเอกสาร">
+            <!-- Controls for Step 1: Perspective Warp -->
+            <div id="cropInspector" class="panel-section">
+              <div class="panel-section">
+                <div class="section-label"><span>สัดส่วนหน้ากระดาษปลายทาง</span></div>
+                <div class="segmented" role="group" aria-label="เลือกสัดส่วนกระดาษ">
+                  <button class="seg-btn active" id="ratioA4" type="button">มาตรฐาน A4</button>
+                  <button class="seg-btn" id="ratioAuto" type="button">ตามสัดส่วนจริง</button>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <div class="section-label"><span>ช่วยจัดตำแหน่งมุม</span></div>
+                <div class="tool-grid">
+                  <button class="btn btn-surface" id="btnAutoDetect" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="2">
+                      <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/>
+                      <circle cx="12" cy="12" r="2.5"/>
+                    </svg>
+                    ตรวจจับขอบอัตโนมัติ
+                  </button>
+                  <button class="btn btn-surface" id="btnResetCorners" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    </svg>
+                    ครอบเต็มภาพ
+                  </button>
+                </div>
+              </div>
+
+              <div class="divider-line"></div>
+
+              <button class="btn btn-gold btn-lg btn-block" id="btnApplyWarp" type="button">
+                <span>ดัดกระดาษตรงและล้างเงา</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Controls for Step 2: Shadow Removal & Export -->
+            <div id="enhanceInspector" class="panel-section hidden">
+              <div class="panel-section">
+                <div class="section-label"><span>โหมดล้างเงาและปรับสี</span></div>
+                <div class="filter-list" role="radiogroup" aria-label="โหมดภาพเอกสาร">
+                  <button class="filter-card active" data-mode="magic" role="radio" aria-checked="true" type="button">
+                    <div class="filter-swatch swatch-magic" aria-hidden="true"></div>
+                    <div class="filter-info">
+                      <span class="filter-name">ขาวจั๊วะไร้เงา (คงสีหมึก)</span>
+                      <span class="filter-desc">ลบเงามือ/เงาโคมไฟ คงสีปากกาน้ำเงินและตรายางชัดเจน</span>
+                    </div>
+                  </button>
+
+                  <button class="filter-card" data-mode="bw" role="radio" aria-checked="false" type="button">
+                    <div class="filter-swatch swatch-bw" aria-hidden="true"></div>
+                    <div class="filter-info">
+                      <span class="filter-name">ขาวดำคมกริบ (ถ่ายเอกสาร)</span>
+                      <span class="filter-desc">ตัวอักษรคมชัดดำสนิท พื้นกระดาษขาวล้วน</span>
+                    </div>
+                  </button>
+
+                  <button class="filter-card" data-mode="gray" role="radio" aria-checked="false" type="button">
+                    <div class="filter-swatch swatch-gray" aria-hidden="true"></div>
+                    <div class="filter-info">
+                      <span class="filter-name">เฉดสีเทาทางการ</span>
+                      <span class="filter-desc">โทนขาวเทานุ่มนวลไร้เงาดำ เหมาะกับเอกสารราชการ</span>
+                    </div>
+                  </button>
+
+                  <button class="filter-card" data-mode="original" role="radio" aria-checked="false" type="button">
+                    <div class="filter-swatch swatch-orig" aria-hidden="true"></div>
+                    <div class="filter-info">
+                      <span class="filter-name">ภาพต้นฉบับดัดตรง</span>
+                      <span class="filter-desc">คงสีและแสงเดิมตามภาพถ่ายหลังดัดมุมตั้งฉาก</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <div class="section-label">
+                  <span>ความเข้มการล้างเงา &amp; คมชัด</span>
+                  <span class="section-value" id="intensityValue">65%</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="intensitySlider" class="gold-range" min="0" max="100" value="65" aria-label="ปรับความเข้มการล้างเงา" />
+                  <div class="slider-scale">
+                    <span>นุ่มนวล</span>
+                    <span>สมดุล</span>
+                    <span>ขาวคมจัด</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tool-grid">
+                <button class="btn btn-surface" id="btnBackToCrop" type="button">ปรับมุมใหม่</button>
+                <button class="btn btn-surface" id="btnApplyAllPages" type="button" title="นำโหมดและความเข้มนี้ไปใช้กับทุกหน้า">ใช้กับทุกหน้า</button>
+              </div>
+
+              <div class="divider-line"></div>
+
+              <div class="panel-section">
+                <div class="section-label">
+                  <span>ส่งออกไฟล์ความละเอียดสูง (ไร้ลายน้ำ)</span>
+                </div>
+                <div class="export-grid">
+                  <button class="btn btn-surface" id="btnDownloadJpg" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    JPG หน้านี้
+                  </button>
+                  <button class="btn btn-surface" id="btnDownloadPng" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    PNG หน้านี้
+                  </button>
+                </div>
+                <button class="btn btn-gold btn-lg btn-block" id="btnExportPdf" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
+                  </svg>
+                  <span id="btnExportPdfLabel">รวมเป็น PDF ขนาด A4 (1 หน้า)</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bottom Multi-Page Organizer Filmstrip -->
+        <footer class="filmstrip-bar" aria-label="จัดเรียงหน้าเอกสาร">
+          <div class="filmstrip-controls">
+            <span class="filmstrip-count" id="pageCountLabel">ทั้งหมด 0 หน้า · ลากสลับลำดับได้</span>
+            <div class="filmstrip-add-row">
+              <button class="btn btn-outline-gold" style="height:32px;padding:0 11px;font-size:12px;" id="btnAddFiles" type="button">+ เพิ่มรูป</button>
+              <button class="btn btn-surface" style="height:32px;padding:0 11px;font-size:12px;" id="btnAddCamera" type="button">ถ่ายเพิ่ม</button>
+            </div>
+          </div>
+
+          <div class="filmstrip-track" id="filmstripTrack" role="list"></div>
+
+          <div class="page-move-bar" aria-label="สลับลำดับหน้า">
+            <button class="icon-btn" id="btnMoveLeft" type="button" title="ย้ายหน้านี้ไปก่อนหน้า">◀</button>
+            <button class="icon-btn" id="btnMoveRight" type="button" title="ย้ายหน้านี้ไปถัดไป">▶</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Camera Capture Modal -->
+  <div class="modal-backdrop hidden" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="modal-box camera-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cameraModalTitle">กล้องถ่ายเอกสาร (ถ่ายต่อเนื่องหลายหน้าได้)</h3>
+        <button class="btn btn-ghost" id="btnCloseCamera" type="button" aria-label="ปิดกล้อง">✕ ปิด</button>
+      </div>
+      <div class="modal-body">
+        <div class="camera-viewport">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="camera-guide" aria-hidden="true"></div>
+        </div>
+        <div class="camera-bar">
+          <button class="btn btn-surface" id="btnSwitchCamera" type="button">สลับกล้อง</button>
+          <button class="shutter-btn" id="btnShutter" type="button" aria-label="ถ่ายภาพเอกสาร">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="4"/><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+          <button class="btn btn-gold" id="btnCameraDone" type="button">เสร็จสิ้น (<span id="cameraShotCount">0</span>)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Verification Modal -->
+  <div class="modal-backdrop hidden" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="privacyModalTitle">ยืนยันความปลอดภัย — ประมวลผลในเครื่อง 100%</h3>
+        <button class="btn btn-ghost" id="btnClosePrivacy" type="button" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul class="security-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div>
+              <strong>ไม่มีการอัปโหลดหรือเชื่อมต่อเซิร์ฟเวอร์ภายนอก</strong>
+              กำหนดนโยบาย Content-Security-Policy (connect-src 'none') ระดับเบราว์เซอร์ ปิดกั้นการส่งข้อมูลออกทุกช่องทาง ทำงานได้แม้ปิดอินเทอร์เน็ต
+            </div>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+            <div>
+              <strong>ตรวจสอบไฟล์ภาพจริงระดับไบต์ (Magic Bytes)</strong>
+              อนุญาตเฉพาะภาพ JPG, PNG และ WebP ที่ผ่านการตรวจสอบโครงสร้างไบนารีจริง ป้องกันไฟล์ปลอมปนหรือสคริปต์แฝง
+            </div>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div>
+              <strong>สร้างไฟล์ PDF A4 และภาพสแกนในเครื่อง ไร้ลายน้ำ</strong>
+              ประมวลผล Homography, Local Illumination Normalization และประกอบโครงสร้าง PDF 1.4 ในหน่วยความจำของเบราว์เซอร์ เมื่อปิดแท็บข้อมูลจะถูกลบทันที
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Progress Overlay -->
+  <div class="progress-overlay hidden" id="progressOverlay" aria-live="polite">
+    <div class="progress-card">
+      <p class="progress-title" id="progressTitle">กำลังสร้างไฟล์ความละเอียดสูง...</p>
+      <p class="progress-sub" id="progressSub">กำลังดัดมุมและล้างเงาหน้า 1</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Host -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =========================================================================
+     * 1. APPLICATION STATE & DOM REFERENCES
+     * ========================================================================= */
+    const state = {
+      pages: [], // { id, name, img, srcW, srcH, rotation, corners, aspectMode, filterMode, intensity, thumbUrl, warpedPreview, bgMapPreview }
+      activeId: null,
+      step: 'crop', // 'crop' | 'enhance'
+      splitEnabled: true,
+      splitPos: 0.5, // 0..1
+      holdingOriginal: false,
+      draggingCorner: -1,
+      draggingSplit: false,
+      dragPageId: null,
+      cameraStream: null,
+      cameraFacing: 'environment',
+      cameraShots: 0,
+      cropTransform: { scale: 1, offX: 0, offY: 0, drawW: 0, drawH: 0, dpr: 1 },
+      enhanceRaf: 0
+    };
+
+    const CORNER_NAMES = ['มุมซ้ายบน', 'มุมขวาบน', 'มุมขวาล่าง', 'มุมซ้ายล่าง'];
+
+    const $ = (id) => document.getElementById(id);
+    const dom = {
+      landingView: $('landingView'),
+      studioView: $('studioView'),
+      dropzone: $('dropzone'),
+      fileInput: $('fileInput'),
+      cameraFallbackInput: $('cameraFallbackInput'),
+
+      desktopStepTabs: $('desktopStepTabs'),
+      mobileStepBar: $('mobileStepBar'),
+      tabCrop: $('tabCrop'),
+      tabEnhance: $('tabEnhance'),
+      mTabCrop: $('mTabCrop'),
+      mTabEnhance: $('mTabEnhance'),
+      btnTopExportPdf: $('btnTopExportPdf'),
+
+      btnPickFiles: $('btnPickFiles'),
+      btnOpenCamera: $('btnOpenCamera'),
+      btnLoadDemo: $('btnLoadDemo'),
+      btnAddFiles: $('btnAddFiles'),
+      btnAddCamera: $('btnAddCamera'),
+
+      stagePageBadge: $('stagePageBadge'),
+      stageDimensions: $('stageDimensions'),
+      stageHint: $('stageHint'),
+      viewportWrap: $('viewportWrap'),
+
+      btnRotateCCW: $('btnRotateCCW'),
+      btnRotateCW: $('btnRotateCW'),
+      btnToggleSplit: $('btnToggleSplit'),
+      btnHoldOriginal: $('btnHoldOriginal'),
+
+      cropCanvas: $('cropCanvas'),
+      loupe: $('loupe'),
+      loupeCanvas: $('loupeCanvas'),
+      loupeLabel: $('loupeLabel'),
+
+      compareStage: $('compareStage'),
+      afterCanvas: $('afterCanvas'),
+      beforeLayer: $('beforeLayer'),
+      beforeCanvas: $('beforeCanvas'),
+      compareDivider: $('compareDivider'),
+      compareKnob: $('compareKnob'),
+      tagBefore: $('tagBefore'),
+      tagAfter: $('tagAfter'),
+
+      cropInspector: $('cropInspector'),
+      enhanceInspector: $('enhanceInspector'),
+      ratioA4: $('ratioA4'),
+      ratioAuto: $('ratioAuto'),
+      btnAutoDetect: $('btnAutoDetect'),
+      btnResetCorners: $('btnResetCorners'),
+      btnApplyWarp: $('btnApplyWarp'),
+
+      intensitySlider: $('intensitySlider'),
+      intensityValue: $('intensityValue'),
+      btnBackToCrop: $('btnBackToCrop'),
+      btnApplyAllPages: $('btnApplyAllPages'),
+      btnDownloadJpg: $('btnDownloadJpg'),
+      btnDownloadPng: $('btnDownloadPng'),
+      btnExportPdf: $('btnExportPdf'),
+      btnExportPdfLabel: $('btnExportPdfLabel'),
+
+      pageCountLabel: $('pageCountLabel'),
+      filmstripTrack: $('filmstripTrack'),
+      btnMoveLeft: $('btnMoveLeft'),
+      btnMoveRight: $('btnMoveRight'),
+
+      cameraModal: $('cameraModal'),
+      cameraVideo: $('cameraVideo'),
+      btnCloseCamera: $('btnCloseCamera'),
+      btnSwitchCamera: $('btnSwitchCamera'),
+      btnShutter: $('btnShutter'),
+      btnCameraDone: $('btnCameraDone'),
+      cameraShotCount: $('cameraShotCount'),
+
+      btnPrivacyInfo: $('btnPrivacyInfo'),
+      privacyModal: $('privacyModal'),
+      btnClosePrivacy: $('btnClosePrivacy'),
+
+      progressOverlay: $('progressOverlay'),
+      progressTitle: $('progressTitle'),
+      progressSub: $('progressSub'),
+      progressFill: $('progressFill'),
+      toastHost: $('toastHost')
+    };
+
+    const filterCards = Array.from(document.querySelectorAll('.filter-card'));
+
+    /* =========================================================================
+     * 2. UTILITIES: TOAST, PROGRESS, MAGIC-BYTE VALIDATION
+     * ========================================================================= */
+    function showToast(message, isError = false) {
+      dom.toastHost.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = 'toast' + (isError ? ' error' : '');
+      el.textContent = message;
+      dom.toastHost.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function setProgress(visible, title = '', sub = '', pct = 0) {
+      dom.progressOverlay.classList.toggle('hidden', !visible);
+      if (visible) {
+        dom.progressTitle.textContent = title;
+        dom.progressSub.textContent = sub;
+        dom.progressFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      }
+    }
+
+    function uid() {
+      return 'pg_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getActivePage() {
+      return state.pages.find((p) => p.id === state.activeId) || null;
+    }
+
+    async function validateImageMagicBytes(file) {
+      const allowedMime = ['image/jpeg', 'image/png', 'image/webp'];
+      if (file.type && !allowedMime.includes(file.type.toLowerCase())) {
+        return false;
+      }
+      const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      if (header.length < 12) return false;
+      // JPEG: FF D8 FF
+      const isJpeg = header[0] === 0xFF && header[1] === 0xD8 && header[2] === 0xFF;
+      // PNG: 89 50 4E 47 0D 0A 1A 0A
+      const isPng =
+        header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4E && header[3] === 0x47 &&
+        header[4] === 0x0D && header[5] === 0x0A && header[6] === 0x1A && header[7] === 0x0A;
+      // WebP: RIFF....WEBP
+      const isWebp =
+        header[0] === 0x52 && header[1] === 0x49 && header[2] === 0x46 && header[3] === 0x46 &&
+        header[8] === 0x57 && header[9] === 0x45 && header[10] === 0x42 && header[11] === 0x50;
+      return isJpeg || isPng || isWebp;
+    }
+
+    function loadImageFromBlob(blob) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('ไม่สามารถอ่านไฟล์ภาพได้'));
+        };
+        img.src = url;
+      });
+    }
+
+    /* =========================================================================
+     * 3. COMPUTER VISION ENGINE: ORIENTATION, AUTO-CORNERS, 4-POINT HOMOGRAPHY
+     * ========================================================================= */
+    function getOrientedSourceCanvas(page) {
+      if (page._orientedCache && page._orientedRot === page.rotation) {
+        return page._orientedCache;
+      }
+      const rot = ((page.rotation % 360) + 360) % 360;
+      const swap = rot === 90 || rot === 270;
+      // Cap working source copy to 2600px max edge for memory safety on mobile
+      const maxEdge = 2600;
+      const scale = Math.min(1, maxEdge / Math.max(page.srcW, page.srcH));
+      const baseW = Math.round(page.srcW * scale);
+      const baseH = Math.round(page.srcH * scale);
+      const outW = swap ? baseH : baseW;
+      const outH = swap ? baseW : baseH;
+
+      const c = document.createElement('canvas');
+      c.width = outW;
+      c.height = outH;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.save();
+      ctx.translate(outW / 2, outH / 2);
+      ctx.rotate((rot * Math.PI) / 180);
+      ctx.drawImage(page.img, -baseW / 2, -baseH / 2, baseW, baseH);
+      ctx.restore();
+
+      page._orientedCache = c;
+      page._orientedRot = page.rotation;
+      return c;
+    }
+
+    /**
+     * Auto-detect document quadrilateral on a downsampled oriented canvas.
+     * Uses bright-paper prominence + gradient boundary scoring and extreme-point hull.
+     */
+    function detectDocumentCorners(srcCanvas) {
+      const maxSide = 320;
+      const scale = Math.min(1, maxSide / Math.max(srcCanvas.width, srcCanvas.height));
+      const w = Math.max(32, Math.round(srcCanvas.width * scale));
+      const h = Math.max(32, Math.round(srcCanvas.height * scale));
+
+      const tmp = document.createElement('canvas');
+      tmp.width = w;
+      tmp.height = h;
+      const ctx = tmp.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(srcCanvas, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+
+      // Compute luminance & Otsu threshold to separate lighter paper from darker desk
+      const lum = new Uint8Array(w * h);
+      const hist = new Uint32Array(256);
+      for (let i = 0, p = 0; i < lum.length; i++, p += 4) {
+        const y = (data[p] * 77 + data[p + 1] * 150 + data[p + 2] * 29) >> 8;
+        lum[i] = y;
+        hist[y]++;
+      }
+
+      // Compute border mean luminance vs center mean luminance
+      let borderSum = 0, borderCnt = 0, centerSum = 0, centerCnt = 0;
+      const bx = Math.max(4, Math.floor(w * 0.06));
+      const by = Math.max(4, Math.floor(h * 0.06));
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const v = lum[y * w + x];
+          if (x < bx || x >= w - bx || y < by || y >= h - by) {
+            borderSum += v;
+            borderCnt++;
+          } else if (x > w * 0.25 && x < w * 0.75 && y > h * 0.25 && y < h * 0.75) {
+            centerSum += v;
+            centerCnt++;
+          }
+        }
+      }
+      const borderMean = borderSum / Math.max(1, borderCnt);
+      const centerMean = centerSum / Math.max(1, centerCnt);
+
+      // Otsu threshold
+      let total = lum.length;
+      let sumAll = 0;
+      for (let t = 0; t < 256; t++) sumAll += t * hist[t];
+      let sumB = 0, wB = 0, maxVar = -1, otsu = 128;
+      for (let t = 0; t < 256; t++) {
+        wB += hist[t];
+        if (wB === 0) continue;
+        const wF = total - wB;
+        if (wF === 0) break;
+        sumB += t * hist[t];
+        const mB = sumB / wB;
+        const mF = (sumAll - sumB) / wF;
+        const between = wB * wF * (mB - mF) * (mB - mF);
+        if (between > maxVar) {
+          maxVar = between;
+          otsu = t;
+        }
+      }
+
+      // If paper is noticeably brighter than background border, segment paper mask
+      const defaultQuad = [
+        { x: 0.07, y: 0.07 },
+        { x: 0.93, y: 0.07 },
+        { x: 0.93, y: 0.93 },
+        { x: 0.07, y: 0.93 }
+      ];
+
+      if (centerMean - borderMean > 18) {
+        const thresh = Math.max(borderMean + 12, Math.min(otsu, (borderMean + centerMean) * 0.52));
+        // Flood-fill background from edges to exclude bright highlights outside paper,
+        // or find largest connected bright component via BFS from center
+        const mask = new Uint8Array(w * h);
+        for (let i = 0; i < lum.length; i++) {
+          if (lum[i] >= thresh) mask[i] = 1;
+        }
+        // Simple 1-pass majority smoothing to remove speckles
+        const smooth = new Uint8Array(w * h);
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const idx = y * w + x;
+            const cnt =
+              mask[idx - w - 1] + mask[idx - w] + mask[idx - w + 1] +
+              mask[idx - 1] + mask[idx] + mask[idx + 1] +
+              mask[idx + w - 1] + mask[idx + w] + mask[idx + w + 1];
+            smooth[idx] = cnt >= 5 ? 1 : 0;
+          }
+        }
+
+        // Find largest 4-connected foreground region
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let bestPts = null;
+        let bestSize = 0;
+
+        for (let start = 0; start < w * h; start++) {
+          if (!smooth[start] || visited[start]) continue;
+          let head = 0, tail = 0;
+          queue[tail++] = start;
+          visited[start] = 1;
+          const pts = [];
+          while (head < tail) {
+            const cur = queue[head++];
+            const cx = cur % w;
+            const cy = (cur / w) | 0;
+            // Keep boundary pixels only for extreme corner search
+            const isEdge =
+              cx === 0 || cy === 0 || cx === w - 1 || cy === h - 1 ||
+              !smooth[cur - 1] || !smooth[cur + 1] || !smooth[cur - w] || !smooth[cur + w];
+            if (isEdge) pts.push(cx, cy);
+
+            if (cx > 0 && smooth[cur - 1] && !visited[cur - 1]) { visited[cur - 1] = 1; queue[tail++] = cur - 1; }
+            if (cx < w - 1 && smooth[cur + 1] && !visited[cur + 1]) { visited[cur + 1] = 1; queue[tail++] = cur + 1; }
+            if (cy > 0 && smooth[cur - w] && !visited[cur - w]) { visited[cur - w] = 1; queue[tail++] = cur - w; }
+            if (cy < h - 1 && smooth[cur + w] && !visited[cur + w]) { visited[cur + w] = 1; queue[tail++] = cur + w; }
+          }
+          if (tail > bestSize) {
+            bestSize = tail;
+            bestPts = pts;
+          }
+        }
+
+        const areaRatio = bestSize / (w * h);
+        if (bestPts && areaRatio > 0.14 && areaRatio < 0.96) {
+          let tl = null, tr = null, br = null, bl = null;
+          let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
+          for (let i = 0; i < bestPts.length; i += 2) {
+            const x = bestPts[i], y = bestPts[i + 1];
+            const s = x + y;
+            const d = x - y;
+            if (s < minSum) { minSum = s; tl = { x: x / w, y: y / h }; }
+            if (s > maxSum) { maxSum = s; br = { x: x / w, y: y / h }; }
+            if (d > maxDiff) { maxDiff = d; tr = { x: x / w, y: y / h }; }
+            if (d < minDiff) { minDiff = d; bl = { x: x / w, y: y / h }; }
+          }
+          const quad = [tl, tr, br, bl];
+          if (isConvexQuad(quad) && quadArea(quad) > 0.12) {
+            return quad;
+          }
+        }
+      }
+
+      return defaultQuad;
+    }
+
+    function cross2d(a, b, c) {
+      return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    }
+
+    function isConvexQuad(q) {
+      if (!q || q.length !== 4 || q.some((p) => !p)) return false;
+      const c0 = cross2d(q[0], q[1], q[2]);
+      const c1 = cross2d(q[1], q[2], q[3]);
+      const c2 = cross2d(q[2], q[3], q[0]);
+      const c3 = cross2d(q[3], q[0], q[1]);
+      return (c0 > 0 && c1 > 0 && c2 > 0 && c3 > 0) || (c0 < 0 && c1 < 0 && c2 < 0 && c3 < 0);
+    }
+
+    function quadArea(q) {
+      let sum = 0;
+      for (let i = 0; i < 4; i++) {
+        const a = q[i], b = q[(i + 1) % 4];
+        sum += a.x * b.y - b.x * a.y;
+      }
+      return Math.abs(sum) * 0.5;
+    }
+
+    /**
+     * Solve 8x8 linear system A * x = b via Gaussian elimination with partial pivoting.
+     */
+    function solveLinear8(A, b) {
+      const n = 8;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let col = 0; col < n; col++) {
+        let pivot = col;
+        let maxAbs = Math.abs(M[col][col]);
+        for (let row = col + 1; row < n; row++) {
+          const val = Math.abs(M[row][col]);
+          if (val > maxAbs) {
+            maxAbs = val;
+            pivot = row;
+          }
+        }
+        if (maxAbs < 1e-12) return null;
+        if (pivot !== col) {
+          const tmp = M[col];
+          M[col] = M[pivot];
+          M[pivot] = tmp;
+        }
+        const div = M[col][col];
+        for (let j = col; j <= n; j++) M[col][j] /= div;
+        for (let row = 0; row < n; row++) {
+          if (row === col) continue;
+          const factor = M[row][col];
+          if (factor === 0) continue;
+          for (let j = col; j <= n; j++) M[row][j] -= factor * M[col][j];
+        }
+      }
+      return M.map((row) => row[n]);
+    }
+
+    /**
+     * Compute 3x3 homography H mapping destination rectangle (0..outW, 0..outH)
+     * to source quadrilateral pixels [tl, tr, br, bl].
+     */
+    function computeHomographyDstToSrc(outW, outH, srcPts) {
+      const dst = [
+        [0, 0],
+        [outW, 0],
+        [outW, outH],
+        [0, outH]
+      ];
+      const A = [];
+      const b = [];
+      for (let i = 0; i < 4; i++) {
+        const u = dst[i][0], v = dst[i][1];
+        const x = srcPts[i].x, y = srcPts[i].y;
+        A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]);
+        b.push(x);
+        A.push([0, 0, 0, u, v, 1, -u * y, -v * y]);
+        b.push(y);
+      }
+      const h = solveLinear8(A, b);
+      if (!h) return null;
+      return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];
+    }
+
+    /**
+     * Estimate target output pixel dimensions for either A4 or True Aspect Ratio.
+     */
+    function computeOutputSize(srcW, srcH, corners, aspectMode, maxLongEdge) {
+      const px = corners.map((p) => ({ x: p.x * srcW, y: p.y * srcH }));
+      const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const topW = dist(px[0], px[1]);
+      const botW = dist(px[3], px[2]);
+      const leftH = dist(px[0], px[3]);
+      const rightH = dist(px[1], px[2]);
+      const avgW = Math.max(1, (topW + botW) * 0.5);
+      const avgH = Math.max(1, (leftH + rightH) * 0.5);
+      const isLandscape = avgW > avgH * 1.06;
+
+      let ratio;
+      if (aspectMode === 'a4') {
+        const A4 = 1 / Math.SQRT2; // 0.70710678
+        ratio = isLandscape ? Math.SQRT2 : A4;
+      } else {
+        // Estimate true ratio from perspective quad; clamp safely
+        ratio = Math.max(0.35, Math.min(2.85, avgW / avgH));
+      }
+
+      let outW, outH;
+      if (ratio >= 1) {
+        outW = Math.round(maxLongEdge);
+        outH = Math.max(64, Math.round(maxLongEdge / ratio));
+      } else {
+        outH = Math.round(maxLongEdge);
+        outW = Math.max(64, Math.round(maxLongEdge * ratio));
+      }
+      return { outW, outH };
+    }
+
+    /**
+     * High-speed Homography Perspective Warp with Bilinear Interpolation.
+     */
+    function warpPerspective(srcCanvas, corners, aspectMode, maxLongEdge) {
+      const srcW = srcCanvas.width;
+      const srcH = srcCanvas.height;
+      const { outW, outH } = computeOutputSize(srcW, srcH, corners, aspectMode, maxLongEdge);
+      const srcPts = corners.map((p) => ({ x: p.x * (srcW - 1), y: p.y * (srcH - 1) }));
+      const H = computeHomographyDstToSrc(outW - 1, outH - 1, srcPts);
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = outW;
+      outCanvas.height = outH;
+      const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+      if (!H) {
+        outCtx.drawImage(srcCanvas, 0, 0, outW, outH);
+        return outCanvas;
+      }
+
+      const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+      const srcData = srcCtx.getImageData(0, 0, srcW, srcH).data;
+      const outImg = outCtx.createImageData(outW, outH);
+      const dst = outImg.data;
+
+      const h0 = H[0], h1 = H[1], h2 = H[2];
+      const h3 = H[3], h4 = H[4], h5 = H[5];
+      const h6 = H[6], h7 = H[7], h8 = H[8];
+      const maxX = srcW - 2;
+      const maxY = srcH - 2;
+      const stride = srcW * 4;
+
+      let dIdx = 0;
+      for (let v = 0; v < outH; v++) {
+        let numX = h1 * v + h2;
+        let numY = h4 * v + h5;
+        let den = h7 * v + h8;
+
+        for (let u = 0; u < outW; u++) {
+          const invW = 1 / den;
+          const sx = numX * invW;
+          const sy = numY * invW;
+
+          if (sx >= 0 && sy >= 0 && sx <= maxX && sy <= maxY) {
+            const x0 = sx | 0;
+            const y0 = sy | 0;
+            const fx = sx - x0;
+            const fy = sy - y0;
+            const fx1 = 1 - fx;
+            const fy1 = 1 - fy;
+
+            const w00 = fx1 * fy1;
+            const w10 = fx * fy1;
+            const w01 = fx1 * fy;
+            const w11 = fx * fy;
+
+            const i00 = y0 * stride + (x0 << 2);
+            const i10 = i00 + 4;
+            const i01 = i00 + stride;
+            const i11 = i01 + 4;
+
+            dst[dIdx]     = srcData[i00]     * w00 + srcData[i10]     * w10 + srcData[i01]     * w01 + srcData[i11]     * w11;
+            dst[dIdx + 1] = srcData[i00 + 1] * w00 + srcData[i10 + 1] * w10 + srcData[i01 + 1] * w01 + srcData[i11 + 1] * w11;
+            dst[dIdx + 2] = srcData[i00 + 2] * w00 + srcData[i10 + 2] * w10 + srcData[i01 + 2] * w01 + srcData[i11 + 2] * w11;
+            dst[dIdx + 3] = 255;
+          } else {
+            const cx = sx < 0 ? 0 : sx > srcW - 1 ? srcW - 1 : sx | 0;
+            const cy = sy < 0 ? 0 : sy > srcH - 1 ? srcH - 1 : sy | 0;
+            const ci = cy * stride + (cx << 2);
+            dst[dIdx]     = srcData[ci];
+            dst[dIdx + 1] = srcData[ci + 1];
+            dst[dIdx + 2] = srcData[ci + 2];
+            dst[dIdx + 3] = 255;
+          }
+
+          numX += h0;
+          numY += h3;
+          den += h6;
+          dIdx += 4;
+        }
+      }
+
+      outCtx.putImageData(outImg, 0, 0);
+      return outCanvas;
+    }
+
+    /* =========================================================================
+     * 4. LOCAL ILLUMINATION NORMALIZATION ENGINE (SHADOW REMOVAL)
+     * ========================================================================= */
+    /**
+     * Estimate smooth per-channel local paper illumination map B_R, B_G, B_B
+     * using downsampled separable morphological dilation (max filter) + 2-pass Gaussian-like box blur.
+     * Dilation skips dark text/ink strokes completely, preventing bright halos around text.
+     */
+    function computeLocalBackgroundMap(warpedCanvas) {
+      const w = warpedCanvas.width;
+      const h = warpedCanvas.height;
+      const targetMax = 210;
+      const scale = Math.min(1, targetMax / Math.max(w, h));
+      const bw = Math.max(24, Math.round(w * scale));
+      const bh = Math.max(24, Math.round(h * scale));
+
+      const small = document.createElement('canvas');
+      small.width = bw;
+      small.height = bh;
+      const sctx = small.getContext('2d', { willReadFrequently: true });
+      sctx.drawImage(warpedCanvas, 0, 0, bw, bh);
+      const sd = sctx.getImageData(0, 0, bw, bh).data;
+
+      const len = bw * bh;
+      const r0 = new Float32Array(len);
+      const g0 = new Float32Array(len);
+      const b0 = new Float32Array(len);
+      const lumHist = new Uint32Array(256);
+
+      for (let i = 0, p = 0; i < len; i++, p += 4) {
+        r0[i] = sd[p];
+        g0[i] = sd[p + 1];
+        b0[i] = sd[p + 2];
+        const l = Math.min(255, (sd[p] * 77 + sd[p + 1] * 150 + sd[p + 2] * 29) >> 8);
+        lumHist[l]++;
+      }
+
+      // Compute 88th percentile global paper brightness to safeguard solid dark blocks
+      let acc = 0, p88 = 210;
+      const targetCount = len * 0.88;
+      for (let v = 0; v < 256; v++) {
+        acc += lumHist[v];
+        if (acc >= targetCount) { p88 = v; break; }
+      }
+      const floorVal = Math.max(36, p88 * 0.28);
+
+      // Separable max filter radius ~5.5% of page long side (bridges bold headers & stamps, hugs shadow edges)
+      const dilateR = Math.max(5, Math.round(Math.max(bw, bh) * 0.055));
+      const blurR = Math.max(4, Math.round(dilateR * 0.72));
+
+      function dilateAndSmooth(chan) {
+        const tmp = new Float32Array(len);
+        const out = new Float32Array(len);
+
+        // 1) Gentle 3x3 pre-average to reject 1px specular sensor noise
+        for (let y = 0; y < bh; y++) {
+          const y0 = y > 0 ? y - 1 : 0;
+          const y2 = y < bh - 1 ? y + 1 : bh - 1;
+          for (let x = 0; x < bw; x++) {
+            const x0 = x > 0 ? x - 1 : 0;
+            const x2 = x < bw - 1 ? x + 1 : bw - 1;
+            tmp[y * bw + x] = (
+              chan[y0 * bw + x0] + chan[y0 * bw + x] + chan[y0 * bw + x2] +
+              chan[y * bw + x0]  + chan[y * bw + x]  + chan[y * bw + x2] +
+              chan[y2 * bw + x0] + chan[y2 * bw + x] + chan[y2 * bw + x2]
+            ) / 9;
+          }
+        }
+
+        // 2) Horizontal morphological dilation (local max)
+        for (let y = 0; y < bh; y++) {
+          const row = y * bw;
+          for (let x = 0; x < bw; x++) {
+            let m = 0;
+            const xStart = x - dilateR < 0 ? 0 : x - dilateR;
+            const xEnd = x + dilateR >= bw ? bw - 1 : x + dilateR;
+            for (let k = xStart; k <= xEnd; k++) {
+              const v = tmp[row + k];
+              if (v > m) m = v;
+            }
+            out[row + x] = m;
+          }
+        }
+
+        // 3) Vertical morphological dilation (local max)
+        for (let x = 0; x < bw; x++) {
+          for (let y = 0; y < bh; y++) {
+            let m = 0;
+            const yStart = y - dilateR < 0 ? 0 : y - dilateR;
+            const yEnd = y + dilateR >= bh ? bh - 1 : y + dilateR;
+            for (let k = yStart; k <= yEnd; k++) {
+              const v = out[k * bw + x];
+              if (v > m) m = v;
+            }
+            tmp[y * bw + x] = m;
+          }
+        }
+
+        // 4) Two passes of separable box blur -> smooth Gaussian illumination field
+        for (let pass = 0; pass < 2; pass++) {
+          // Horizontal box blur
+          for (let y = 0; y < bh; y++) {
+            const row = y * bw;
+            let sum = 0;
+            let count = 0;
+            for (let k = 0; k <= Math.min(blurR, bw - 1); k++) {
+              sum += tmp[row + k];
+              count++;
+            }
+            for (let x = 0; x < bw; x++) {
+              out[row + x] = sum / count;
+              const addIdx = x + blurR + 1;
+              if (addIdx < bw) { sum += tmp[row + addIdx]; count++; }
+              const remIdx = x - blurR;
+              if (remIdx >= 0) { sum -= tmp[row + remIdx]; count--; }
+            }
+          }
+          // Vertical box blur
+          for (let x = 0; x < bw; x++) {
+            let sum = 0;
+            let count = 0;
+            for (let k = 0; k <= Math.min(blurR, bh - 1); k++) {
+              sum += out[k * bw + x];
+              count++;
+            }
+            for (let y = 0; y < bh; y++) {
+              tmp[y * bw + x] = sum / count;
+              const addIdx = y + blurR + 1;
+              if (addIdx < bh) { sum += out[addIdx * bw + x]; count++; }
+              const remIdx = y - blurR;
+              if (remIdx >= 0) { sum -= out[remIdx * bw + x]; count--; }
+            }
+          }
+        }
+
+        // Apply floor safeguard
+        for (let i = 0; i < len; i++) {
+          if (tmp[i] < floorVal) tmp[i] = floorVal;
+        }
+        return tmp;
+      }
+
+      return {
+        bw,
+        bh,
+        R: dilateAndSmooth(r0),
+        G: dilateAndSmooth(g0),
+        B: dilateAndSmooth(b0)
+      };
+    }
+
+    /**
+     * Render enhanced document onto targetCanvas using precomputed warpedCanvas & bgMap.
+     * Modes: 'magic' | 'bw' | 'gray' | 'original'
+     */
+    function applyDocumentFilter(warpedCanvas, bgMap, mode, intensityPct, targetCanvas) {
+      const w = warpedCanvas.width;
+      const h = warpedCanvas.height;
+      if (targetCanvas.width !== w || targetCanvas.height !== h) {
+        targetCanvas.width = w;
+        targetCanvas.height = h;
+      }
+
+      const outCtx = targetCanvas.getContext('2d', { willReadFrequently: true });
+      const s = Math.max(0, Math.min(1, intensityPct / 100));
+
+      if (mode === 'original') {
+        if (Math.abs(intensityPct - 50) <= 3) {
+          outCtx.drawImage(warpedCanvas, 0, 0);
+          return;
+        }
+        // Subtle contrast/exposure lift centered at 50%
+        const srcCtx = warpedCanvas.getContext('2d', { willReadFrequently: true });
+        const srcData = srcCtx.getImageData(0, 0, w, h).data;
+        const outImg = outCtx.createImageData(w, h);
+        const dst = outImg.data;
+        const contrast = 1 + (s - 0.5) * 0.55;
+        const bright = (s - 0.5) * 18;
+        for (let i = 0; i < srcData.length; i += 4) {
+          let r = (srcData[i] - 128) * contrast + 128 + bright;
+          let g = (srcData[i + 1] - 128) * contrast + 128 + bright;
+          let b = (srcData[i + 2] - 128) * contrast + 128 + bright;
+          dst[i]     = r < 0 ? 0 : r > 255 ? 255 : r;
+          dst[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+          dst[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+          dst[i + 3] = 255;
+        }
+        outCtx.putImageData(outImg, 0, 0);
+        return;
+      }
+
+      const srcCtx = warpedCanvas.getContext('2d', { willReadFrequently: true });
+      const srcData = srcCtx.getImageData(0, 0, w, h).data;
+      const outImg = outCtx.createImageData(w, h);
+      const dst = outImg.data;
+
+      const { bw, bh, R: bgR, G: bgG, B: bgB } = bgMap;
+      const sxScale = (bw - 1) / Math.max(1, w - 1);
+      const syScale = (bh - 1) / Math.max(1, h - 1);
+
+      // Mode parameters
+      const wpMagic = 0.95 - s * 0.145;    // White clipping point (at 65%: ~0.855)
+      const bpMagic = 0.02 + s * 0.145;    // Black deepen point (at 65%: ~0.114)
+      const invSpanMagic = 1 / Math.max(0.12, wpMagic - bpMagic);
+      const gammaMagic = 1.0 + s * 0.36;
+      const chromaBoost = 1.0 + s * 0.42;
+
+      const bwCenter = 0.88 - s * 0.28;    // Lower intensity = lighter, higher = bolder ink
+      const bwBand = 0.095 - s * 0.03;     // Smooth anti-aliased edge band
+
+      const wpGray = 0.96 - s * 0.15;
+      const bpGray = 0.03 + s * 0.18;
+      const invSpanGray = 1 / Math.max(0.12, wpGray - bpGray);
+      const gammaGray = 1.0 + s * 0.42;
+
+      // Precompute LUT for fast gamma (256 steps -> 0..1)
+      const gammaLut = new Float32Array(1025);
+      const gExp = mode === 'magic' ? gammaMagic : gammaGray;
+      for (let i = 0; i <= 1024; i++) {
+        gammaLut[i] = Math.pow(i / 1024, gExp);
+      }
+
+      let p = 0;
+      for (let y = 0; y < h; y++) {
+        const byf = y * syScale;
+        const by0 = byf | 0;
+        const by1 = by0 < bh - 1 ? by0 + 1 : by0;
+        const fy = byf - by0;
+        const fy1 = 1 - fy;
+        const row0 = by0 * bw;
+        const row1 = by1 * bw;
+
+        for (let x = 0; x < w; x++) {
+          const bxf = x * sxScale;
+          const bx0 = bxf | 0;
+          const bx1 = bx0 < bw - 1 ? bx0 + 1 : bx0;
+          const fx = bxf - bx0;
+          const fx1 = 1 - fx;
+
+          const w00 = fx1 * fy1;
+          const w10 = fx * fy1;
+          const w01 = fx1 * fy;
+          const w11 = fx * fy;
+
+          const i00 = row0 + bx0;
+          const i10 = row0 + bx1;
+          const i01 = row1 + bx0;
+          const i11 = row1 + bx1;
+
+          // Interpolated local paper illumination per RGB channel
+          const lR = bgR[i00] * w00 + bgR[i10] * w10 + bgR[i01] * w01 + bgR[i11] * w11;
+          const lG = bgG[i00] * w00 + bgG[i10] * w10 + bgG[i01] * w01 + bgG[i11] * w11;
+          const lB = bgB[i00] * w00 + bgB[i10] * w10 + bgB[i01] * w01 + bgB[i11] * w11;
+
+          // Divide by local illumination to cancel hand/lamp shadows & warm cast
+          const rr = srcData[p]     / lR;
+          const rg = srcData[p + 1] / lG;
+          const rb = srcData[p + 2] / lB;
+
+          if (mode === 'magic') {
+            // Preserve ink & stamp saturation while snapping paper cleanly to pure white
+            const cMax = rr > rg ? (rr > rb ? rr : rb) : (rg > rb ? rg : rb);
+            const cMin = rr < rg ? (rr < rb ? rr : rb) : (rg < rb ? rg : rb);
+            const chroma = cMax - cMin;
+
+            // Normalize each channel between [bpMagic, wpMagic]
+            let nr = (rr - bpMagic) * invSpanMagic;
+            let ng = (rg - bpMagic) * invSpanMagic;
+            let nb = (rb - bpMagic) * invSpanMagic;
+
+            nr = nr <= 0 ? 0 : nr >= 1 ? 1 : nr;
+            ng = ng <= 0 ? 0 : ng >= 1 ? 1 : ng;
+            nb = nb <= 0 ? 0 : nb >= 1 ? 1 : nb;
+
+            // Apply smooth gamma curve via LUT
+            nr = gammaLut[(nr * 1024 + 0.5) | 0];
+            ng = gammaLut[(ng * 1024 + 0.5) | 0];
+            nb = gammaLut[(nb * 1024 + 0.5) | 0];
+
+            // Boost chromatic vibrancy on colored pen signatures / stamps (high chroma)
+            if (chroma > 0.055) {
+              const mean = (nr + ng + nb) * 0.333333;
+              const boost = 1 + (chromaBoost - 1) * Math.min(1, (chroma - 0.055) * 6.5);
+              nr = mean + (nr - mean) * boost;
+              ng = mean + (ng - mean) * boost;
+              nb = mean + (nb - mean) * boost;
+            } else if (cMin > wpMagic * 0.94) {
+              // Neutral near-paper pixels gently snap to spotless white
+              const t = Math.min(1, (cMin - wpMagic * 0.94) / Math.max(0.02, wpMagic * 0.08));
+              nr += (1 - nr) * t;
+              ng += (1 - ng) * t;
+              nb += (1 - nb) * t;
+            }
+
+            dst[p]     = nr <= 0 ? 0 : nr >= 1 ? 255 : (nr * 255 + 0.5) | 0;
+            dst[p + 1] = ng <= 0 ? 0 : ng >= 1 ? 255 : (ng * 255 + 0.5) | 0;
+            dst[p + 2] = nb <= 0 ? 0 : nb >= 1 ? 255 : (nb * 255 + 0.5) | 0;
+            dst[p + 3] = 255;
+          } else if (mode === 'bw') {
+            // Mix luminance with min-channel so blue pen signatures stay legible in B&W photocopy
+            const lum = 0.299 * rr + 0.587 * rg + 0.114 * rb;
+            const cMin = rr < rg ? (rr < rb ? rr : rb) : (rg < rb ? rg : rb);
+            const inkVal = lum * 0.62 + cMin * 0.38;
+
+            // Smoothstep anti-aliased binarization
+            let t = (inkVal - (bwCenter - bwBand)) / (2 * bwBand);
+            t = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+            const v = (t * 255 + 0.5) | 0;
+            dst[p] = dst[p + 1] = dst[p + 2] = v;
+            dst[p + 3] = 255;
+          } else {
+            // Official Grayscale with shadow removal
+            const lum = 0.299 * rr + 0.587 * rg + 0.114 * rb;
+            let nl = (lum - bpGray) * invSpanGray;
+            nl = nl <= 0 ? 0 : nl >= 1 ? 1 : nl;
+            nl = gammaLut[(nl * 1024 + 0.5) | 0];
+            const v = (nl * 255 + 0.5) | 0;
+            dst[p] = dst[p + 1] = dst[p + 2] = v;
+            dst[p + 3] = 255;
+          }
+
+          p += 4;
+        }
+      }
+
+      // Lightweight micro-sharpen pass for crisp Thai tone marks & small text (Magic & Gray)
+      if ((mode === 'magic' || mode === 'gray') && s > 0.15) {
+        const sharpAmt = 0.18 * s;
+        const copy = new Uint8ClampedArray(dst);
+        const rowStride = w * 4;
+        for (let y = 1; y < h - 1; y++) {
+          let idx = y * rowStride + 4;
+          for (let x = 1; x < w - 1; x++) {
+            for (let c = 0; c < 3; c++) {
+              const center = copy[idx + c];
+              const blur = (
+                copy[idx - rowStride + c] +
+                copy[idx + rowStride + c] +
+                copy[idx - 4 + c] +
+                copy[idx + 4 + c]
+              ) * 0.25;
+              const val = center + (center - blur) * sharpAmt;
+              dst[idx + c] = val < 0 ? 0 : val > 255 ? 255 : val;
+            }
+            idx += 4;
+          }
+        }
+      }
+
+      outCtx.putImageData(outImg, 0, 0);
+    }
+
+    /* =========================================================================
+     * 5. PURE-JS WATERMARK-FREE A4 PDF 1.4 BINARY GENERATOR
+     * ========================================================================= */
+    function dataUrlToUint8Array(dataUrl) {
+      const base64 = dataUrl.split(',')[1];
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    /**
+     * Build a standards-compliant multi-page A4 PDF 1.4 Blob embedding JPEG image streams directly.
+     * pagesData: [{ jpegBytes: Uint8Array, width: number, height: number }]
+     */
+    function buildA4PdfBlob(pagesData) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let byteOffset = 0;
+
+      const pushBytes = (u8) => {
+        chunks.push(u8);
+        byteOffset += u8.length;
+      };
+      const pushStr = (str) => pushBytes(encoder.encode(str));
+
+      // PDF header + binary marker comment
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      const numPages = pagesData.length;
+      const totalObjects = 2 + numPages * 3; // 1=Catalog, 2=Pages, per-page: Page, Content, Image
+      const offsets = new Array(totalObjects + 1).fill(0);
+
+      // 1 0 obj: Catalog
+      offsets[1] = byteOffset;
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      // 2 0 obj: Pages
+      const kidsRefs = [];
+      for (let i = 0; i < numPages; i++) kidsRefs.push(`${3 + i * 3} 0 R`);
+      offsets[2] = byteOffset;
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidsRefs.join(' ')}] /Count ${numPages} >>\nendobj\n`);
+
+      // A4 size in PDF points (72 pt/in): 210mm x 297mm = 595.28 x 841.89 pt
+      const A4_W = 595.28;
+      const A4_H = 841.89;
+
+      for (let i = 0; i < numPages; i++) {
+        const { jpegBytes, width, height } = pagesData[i];
+        const pageObjId = 3 + i * 3;
+        const contentObjId = 4 + i * 3;
+        const imgObjId = 5 + i * 3;
+
+        const isLandscape = width > height;
+        const pageW = isLandscape ? A4_H : A4_W;
+        const pageH = isLandscape ? A4_W : A4_H;
+
+        // Aspect-preserving fit centered inside A4 (fills edge-to-edge when A4 ratio)
+        const scale = Math.min(pageW / width, pageH / height);
+        const drawW = width * scale;
+        const drawH = height * scale;
+        const ox = (pageW - drawW) * 0.5;
+        const oy = (pageH - drawH) * 0.5;
+
+        const contentStream = `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${ox.toFixed(2)} ${oy.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+        const contentBytes = encoder.encode(contentStream);
+
+        // Page object
+        offsets[pageObjId] = byteOffset;
+        pushStr(
+          `${pageObjId} 0 obj\n` +
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] ` +
+          `/Resources << /XObject << /Im0 ${imgObjId} 0 R >> >> /Contents ${contentObjId} 0 R >>\n` +
+          `endobj\n`
+        );
+
+        // Content stream object
+        offsets[contentObjId] = byteOffset;
+        pushStr(`${contentObjId} 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+        pushBytes(contentBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        // JPEG Image XObject (DCTDecode)
+        offsets[imgObjId] = byteOffset;
+        pushStr(
+          `${imgObjId} 0 obj\n` +
+          `<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\n` +
+          `stream\n`
+        );
+        pushBytes(jpegBytes);
+        pushStr('\nendstream\nendobj\n');
+      }
+
+      // Cross-reference table
+      const xrefOffset = byteOffset;
+      pushStr(`xref\n0 ${totalObjects + 1}\n`);
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i <= totalObjects; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+
+      pushStr(
+        `trailer\n<< /Size ${totalObjects + 1} /Root 1 0 R >>\n` +
+        `startxref\n${xrefOffset}\n%%EOF\n`
+      );
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    /* =========================================================================
+     * 6. BUILT-IN REALISTIC DEMO DOCUMENT GENERATOR (OFFLINE CANVAS)
+     * ========================================================================= */
+    function generateDemoDocumentBlob() {
+      // 1) Draw crisp Thai formal memo + blue pen signature + red official stamp onto flat sheet
+      const docW = 900, docH = 1273;
+      const flat = document.createElement('canvas');
+      flat.width = docW;
+      flat.height = docH;
+      const fctx = flat.getContext('2d');
+
+      // Slight warm paper base
+      fctx.fillStyle = '#f5f2e9';
+      fctx.fillRect(0, 0, docW, docH);
+
+      // Subtle paper fiber grain
+      for (let i = 0; i < 4200; i++) {
+        const gx = (i * 197) % docW;
+        const gy = (i * 353) % docH;
+        fctx.fillStyle = i % 2 === 0 ? 'rgba(130,115,90,0.035)' : 'rgba(255,255,255,0.05)';
+        fctx.fillRect(gx, gy, 2, 2);
+      }
+
+      // Document header border
+      fctx.strokeStyle = '#1f2937';
+      fctx.lineWidth = 2.5;
+      fctx.strokeRect(58, 56, docW - 116, docH - 112);
+
+      // Header bar
+      fctx.fillStyle = '#111827';
+      fctx.font = 'bold 34px "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+      fctx.fillText('บันทึกข้อความ / MEMORANDUM', 96, 134);
+      fctx.font = '600 18px "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+      fctx.fillStyle = '#374151';
+      fctx.fillText('เลขที่เอกสาร: CS-2027/0101   |   วันที่: 1 มกราคม 2570', 96, 174);
+
+      fctx.beginPath();
+      fctx.moveTo(96, 198);
+      fctx.lineTo(docW - 96, 198);
+      fctx.strokeStyle = '#4b5563';
+      fctx.lineWidth = 1.8;
+      fctx.stroke();
+
+      // Body paragraphs
+      fctx.fillStyle = '#18181b';
+      const lines = [
+        'เรื่อง:   ขออนุมัติรับรองเอกสารสัญญาและรายการตรวจสอบความปลอดภัยข้อมูล',
+        'เรียน:   ผู้อำนวยการฝ่ายเทคโนโลยีและบริหารความเสี่ยง',
+        '',
+        '         ตามที่หน่วยงานได้ดำเนินการตรวจสอบเอกสารสำคัญจากภาพถ่ายมือถือ',
+        'พบปัญหาเงาดำจากแสงโคมไฟและเงามือบดบังเนื้อหา ทำให้ตัวอักษรอ่านยาก',
+        'และมุมภาพเอียงไม่ตั้งฉากตามมาตรฐานกระดาษ A4',
+        '',
+        '         จึงขอนำส่งเอกสารฉบับนี้เพื่อทดสอบอัลกอริทึมดัดมุม 4 จุด',
+        'และระบบล้างเงาดำเฉพาะจุด (Local Illumination Normalization) ที่สามารถ',
+        'ปรับพื้นกระดาษให้ขาวสะอาดคมชัด โดยยังคงสีหมึกปากกาเซ็นชื่อสีน้ำเงิน',
+        'และตรายางอนุมัติสีแดงไว้อย่างครบถ้วนสมจริง'
+      ];
+      fctx.font = '22px "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+      lines.forEach((line, idx) => {
+        fctx.fillText(line, 96, 256 + idx * 42);
+      });
+
+      // Formal table
+      const ty = 740;
+      fctx.strokeStyle = '#374151';
+      fctx.lineWidth = 1.5;
+      fctx.strokeRect(96, ty, docW - 192, 168);
+      fctx.fillStyle = '#e5e7eb';
+      fctx.fillRect(97, ty + 1, docW - 194, 42);
+      fctx.beginPath();
+      fctx.moveTo(96, ty + 42); fctx.lineTo(docW - 96, ty + 42);
+      fctx.moveTo(96, ty + 84); fctx.lineTo(docW - 96, ty + 84);
+      fctx.moveTo(96, ty + 126); fctx.lineTo(docW - 96, ty + 126);
+      fctx.moveTo(516, ty); fctx.lineTo(516, ty + 168);
+      fctx.stroke();
+
+      fctx.fillStyle = '#111827';
+      fctx.font = 'bold 20px "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+      fctx.fillText('รายการตรวจสอบ', 118, ty + 28);
+      fctx.fillText('สถานะการรับรอง', 536, ty + 28);
+      fctx.font = '19px "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+      fctx.fillText('1. ประมวลผลออฟไลน์ 100% ในเบราว์เซอร์', 118, ty + 70);
+      fctx.fillText('ผ่านมาตรฐานความปลอดภัย', 536, ty + 70);
+      fctx.fillText('2. ดัดมุมตั้งฉาก Homography A4', 118, ty + 112);
+      fctx.fillText('แม่นยำ (รองรับแว่นขยาย)', 536, ty + 112);
+      fctx.fillText('3. ส่งออก PDF ไร้ลายน้ำ', 118, ty + 154);
+      fctx.fillText('พร้อมใช้งานทันที', 536, ty + 154);
+
+      // Blue ballpoint pen signature (must remain vibrant blue after shadow removal!)
+      fctx.save();
+      fctx.strokeStyle = '#1d4ed8';
+      fctx.lineWidth = 4.2;
+      fctx.lineCap = 'round';
+      fctx.lineJoin = 'round';
+      fctx.beginPath();
+      fctx.moveTo(478, 1028);
+      fctx.bezierCurveTo(492, 976, 520, 962, 530, 1018);
+      fctx.bezierCurveTo(542, 1054, 566, 978, 594, 992);
+      fctx.bezierCurveTo(612, 1002, 598, 1042, 628, 1026);
+      fctx.bezierCurveTo(654, 1012, 678, 986, 706, 1002);
+      fctx.bezierCurveTo(736, 1018, 690, 1048, 758, 1018);
+      fctx.stroke();
+      fctx.lineWidth = 2.6;
+      fctx.beginPath();
+      fctx.moveTo(488, 1052);
+      fctx.quadraticCurveTo(618, 1038, 742, 1044);
+      fctx.stroke();
+      fctx.restore();
+
+      fctx.fillStyle = '#1f2937';
+      fctx.font = '19px "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+      fctx.fillText('ลงชื่อ .................................................... ผู้อนุมัติ', 436, 1072);
+      fctx.fillText('( นายวรพล กิตติวัฒน์ )', 540, 1106);
+
+      // Official Red Rubber Stamp (must stay crisp red!)
+      fctx.save();
+      fctx.translate(250, 1042);
+      fctx.rotate(-0.16);
+      fctx.strokeStyle = '#c81e1e';
+      fctx.fillStyle = '#c81e1e';
+      fctx.lineWidth = 5;
+      fctx.beginPath();
+      fctx.arc(0, 0, 74, 0, Math.PI * 2);
+      fctx.stroke();
+      fctx.lineWidth = 2;
+      fctx.beginPath();
+      fctx.arc(0, 0, 62, 0, Math.PI * 2);
+      fctx.stroke();
+      fctx.textAlign = 'center';
+      fctx.font = 'bold 26px "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+      fctx.fillText('อนุมัติแล้ว', 0, -4);
+      fctx.font = 'bold 16px sans-serif';
+      fctx.fillText('APPROVED', 0, 22);
+      fctx.font = '13px sans-serif';
+      fctx.fillText('01 / 01 / 2027', 0, 42);
+      fctx.restore();
+
+      // 2) Project the flat sheet onto a dark wooden desk with realistic perspective tilt + heavy hand/lamp shadow!
+      const photoW = 1200, photoH = 1520;
+      const photo = document.createElement('canvas');
+      photo.width = photoW;
+      photo.height = photoH;
+      const pctx = photo.getContext('2d');
+
+      // Dark wood-tone desk surface
+      const deskGrad = pctx.createLinearGradient(0, 0, photoW, photoH);
+      deskGrad.addColorStop(0, '#2c221b');
+      deskGrad.addColorStop(0.5, '#201813');
+      deskGrad.addColorStop(1, '#17110d');
+      pctx.fillStyle = deskGrad;
+      pctx.fillRect(0, 0, photoW, photoH);
+
+      // Subtle desk grain lines
+      pctx.strokeStyle = 'rgba(255,220,180,0.03)';
+      pctx.lineWidth = 2;
+      for (let y = 0; y < photoH; y += 16) {
+        pctx.beginPath();
+        pctx.moveTo(0, y);
+        pctx.bezierCurveTo(photoW * 0.33, y + 6, photoW * 0.66, y - 6, photoW, y + 3);
+        pctx.stroke();
+      }
+
+      // Perspective destination corners of paper on the desk
+      const paperPts = [
+        { x: 188, y: 156 },  // TL
+        { x: 984, y: 112 },  // TR
+        { x: 1094, y: 1368 },// BR
+        { x: 98, y: 1292 }   // BL
+      ];
+
+      // Directly solve mapping paperPts -> [(0,0),(docW-1,0),(docW-1,docH-1),(0,docH-1)]
+      const A = [], b = [];
+      const dstRect = [[0, 0], [docW - 1, 0], [docW - 1, docH - 1], [0, docH - 1]];
+      for (let i = 0; i < 4; i++) {
+        const u = paperPts[i].x, v = paperPts[i].y;
+        const x = dstRect[i][0], y = dstRect[i][1];
+        A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]); b.push(x);
+        A.push([0, 0, 0, u, v, 1, -u * y, -v * y]); b.push(y);
+      }
+      const hp = solveLinear8(A, b);
+      const flatData = fctx.getImageData(0, 0, docW, docH).data;
+      const photoImg = pctx.getImageData(0, 0, photoW, photoH);
+      const pd = photoImg.data;
+
+      // Cast subtle drop shadow under paper
+      for (let y = 0; y < photoH; y++) {
+        for (let x = 0; x < photoW; x++) {
+          const den = hp[6] * x + hp[7] * y + 1;
+          const fx = (hp[0] * x + hp[1] * y + hp[2]) / den;
+          const fy = (hp[3] * x + hp[4] * y + hp[5]) / den;
+          if (fx >= 0 && fy >= 0 && fx < docW - 1 && fy < docH - 1) {
+            const x0 = fx | 0, y0 = fy | 0;
+            const fi = (y0 * docW + x0) * 4;
+            const pi = (y * photoW + x) * 4;
+
+            // Realistic uneven tungsten lamp + diagonal hand/phone shadow across bottom-right & middle!
+            const lampDist = Math.hypot((x - 240) / photoW, (y - 260) / photoH);
+            let light = Math.max(0.56, 1.04 - lampDist * 0.42);
+
+            // Soft heavy hand/phone shadow sweeping diagonally across lower-right half
+            const shDist = Math.hypot((x - 860) / 520, (y - 960) / 480);
+            const handShadow = 1 - 0.56 * Math.exp(-shDist * shDist * 1.45);
+            light *= handShadow;
+
+            // Slight warm indoor tungsten color tint
+            const r = flatData[fi]     * light * 1.02;
+            const g = flatData[fi + 1] * light * 0.97;
+            const bVal = flatData[fi + 2] * light * 0.88;
+
+            pd[pi]     = r > 255 ? 255 : r;
+            pd[pi + 1] = g > 255 ? 255 : g;
+            pd[pi + 2] = bVal > 255 ? 255 : bVal;
+            pd[pi + 3] = 255;
+          }
+        }
+      }
+      pctx.putImageData(photoImg, 0, 0);
+
+      return new Promise((resolve) => photo.toBlob((blob) => resolve(blob), 'image/jpeg', 0.92));
+    }
+
+    /* =========================================================================
+     * 7. PAGE MANAGEMENT & MULTI-PAGE FILMSTRIP
+     * ========================================================================= */
+    async function addImageBlobAsPage(blob, name) {
+      const img = await loadImageFromBlob(blob);
+      const page = {
+        id: uid(),
+        name: name || `เอกสาร ${state.pages.length + 1}`,
+        img,
+        srcW: img.naturalWidth || img.width,
+        srcH: img.naturalHeight || img.height,
+        rotation: 0,
+        corners: null,
+        aspectMode: 'a4',
+        filterMode: 'magic',
+        intensity: 65,
+        thumbUrl: '',
+        warpedPreview: null,
+        bgMapPreview: null,
+        _orientedCache: null,
+        _orientedRot: -1
+      };
+
+      const oriented = getOrientedSourceCanvas(page);
+      page.corners = detectDocumentCorners(oriented);
+      updatePageThumbnail(page, true);
+      state.pages.push(page);
+      return page;
+    }
+
+    function updatePageThumbnail(page, fromSource = false) {
+      const thumb = document.createElement('canvas');
+      thumb.width = 136;
+      thumb.height = 172;
+      const tctx = thumb.getContext('2d');
+      tctx.fillStyle = '#181b23';
+      tctx.fillRect(0, 0, thumb.width, thumb.height);
+
+      const src = (!fromSource && page._lastEnhancedCanvas)
+        ? page._lastEnhancedCanvas
+        : getOrientedSourceCanvas(page);
+      const scale = Math.max(thumb.width / src.width, thumb.height / src.height);
+      const dw = src.width * scale;
+      const dh = src.height * scale;
+      tctx.drawImage(src, (thumb.width - dw) / 2, (thumb.height - dh) / 2, dw, dh);
+      page.thumbUrl = thumb.toDataURL('image/jpeg', 0.72);
+    }
+
+    function invalidatePageWarp(page) {
+      page.warpedPreview = null;
+      page.bgMapPreview = null;
+      page._lastEnhancedCanvas = null;
+    }
+
+    function ensurePreviewWarp(page) {
+      if (!page.warpedPreview) {
+        const src = getOrientedSourceCanvas(page);
+        page.warpedPreview = warpPerspective(src, page.corners, page.aspectMode, 1120);
+        page.bgMapPreview = computeLocalBackgroundMap(page.warpedPreview);
+      }
+      return page.warpedPreview;
+    }
+
+    function selectPage(pageId, targetStep = null) {
+      const page = state.pages.find((p) => p.id === pageId);
+      if (!page) return;
+      state.activeId = page.id;
+      if (targetStep) state.step = targetStep;
+      syncUI();
+    }
+
+    function deletePage(pageId) {
+      const idx = state.pages.findIndex((p) => p.id === pageId);
+      if (idx === -1) return;
+      state.pages.splice(idx, 1);
+      if (state.pages.length === 0) {
+        state.activeId = null;
+        state.step = 'crop';
+      } else if (state.activeId === pageId) {
+        const nextIdx = Math.min(idx, state.pages.length - 1);
+        state.activeId = state.pages[nextIdx].id;
+      }
+      syncUI();
+      showToast('ลบหน้าเอกสารแล้ว');
+    }
+
+    function reorderPages(fromId, toId) {
+      if (!fromId || !toId || fromId === toId) return;
+      const fromIdx = state.pages.findIndex((p) => p.id === fromId);
+      const toIdx = state.pages.findIndex((p) => p.id === toId);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = state.pages.splice(fromIdx, 1);
+      state.pages.splice(toIdx, 0, moved);
+      renderFilmstrip();
+      updateHeaderAndMeta();
+    }
+
+    function moveActivePage(delta) {
+      const idx = state.pages.findIndex((p) => p.id === state.activeId);
+      if (idx === -1) return;
+      const next = idx + delta;
+      if (next < 0 || next >= state.pages.length) return;
+      const [moved] = state.pages.splice(idx, 1);
+      state.pages.splice(next, 0, moved);
+      renderFilmstrip();
+      updateHeaderAndMeta();
+    }
+
+    function rotateActivePage(deltaDeg) {
+      const page = getActivePage();
+      if (!page) return;
+
+      // Rotate normalized corner coordinates & preserve [TL, TR, BR, BL] role order
+      const c = page.corners;
+      if (deltaDeg === 90) {
+        const t = c.map((p) => ({ x: 1 - p.y, y: p.x }));
+        page.corners = [t[3], t[0], t[1], t[2]];
+      } else if (deltaDeg === -90) {
+        const t = c.map((p) => ({ x: p.y, y: 1 - p.x }));
+        page.corners = [t[1], t[2], t[3], t[0]];
+      }
+      page.rotation = ((page.rotation + deltaDeg) % 360 + 360) % 360;
+      page._orientedCache = null;
+      invalidatePageWarp(page);
+
+      if (state.step === 'crop') {
+        updatePageThumbnail(page, true);
+        renderCropStage();
+      } else {
+        renderEnhanceStage();
+      }
+      renderFilmstrip();
+      updateHeaderAndMeta();
+    }
+
+    /* =========================================================================
+     * 8. STAGE 1 RENDERING & INTERACTION: 4-POINT CROPPER + ZOOM LOUPE
+     * ========================================================================= */
+    function renderCropStage() {
+      const page = getActivePage();
+      if (!page || state.step !== 'crop') return;
+      const src = getOrientedSourceCanvas(page);
+      const wrapRect = dom.viewportWrap.getBoundingClientRect();
+      const pad = 28;
+      const availW = Math.max(180, wrapRect.width - pad * 2);
+      const availH = Math.max(180, wrapRect.height - pad * 2);
+
+      const scale = Math.min(availW / src.width, availH / src.height);
+      const drawW = Math.round(src.width * scale);
+      const drawH = Math.round(src.height * scale);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Add a small margin around image inside canvas so handles on the image edge aren't clipped
+      const margin = 22;
+      const cssW = drawW + margin * 2;
+      const cssH = drawH + margin * 2;
+
+      dom.cropCanvas.style.width = cssW + 'px';
+      dom.cropCanvas.style.height = cssH + 'px';
+      dom.cropCanvas.width = Math.round(cssW * dpr);
+      dom.cropCanvas.height = Math.round(cssH * dpr);
+
+      state.cropTransform = { scale, offX: margin, offY: margin, drawW, drawH, dpr };
+
+      const ctx = dom.cropCanvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Draw oriented photo
+      ctx.drawImage(src, margin, margin, drawW, drawH);
+
+      const pts = page.corners.map((p) => ({
+        x: margin + p.x * drawW,
+        y: margin + p.y * drawH
+      }));
+      const convex = isConvexQuad(page.corners);
+
+      // Dark translucent mask outside quadrilateral using evenodd fill
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(margin, margin, drawW, drawH);
+      ctx.moveTo(pts[0].x, pts[0].y);
+      ctx.lineTo(pts[1].x, pts[1].y);
+      ctx.lineTo(pts[2].x, pts[2].y);
+      ctx.lineTo(pts[3].x, pts[3].y);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(7, 8, 10, 0.56)';
+      ctx.fill('evenodd');
+      ctx.restore();
+
+      // Subtle inner perspective grid (3x3 lines)
+      if (convex) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(232, 207, 160, 0.24)';
+        ctx.lineWidth = 1;
+        for (let k = 1; k <= 2; k++) {
+          const t = k / 3;
+          // Horizontal perspective line
+          const lx = pts[0].x + (pts[3].x - pts[0].x) * t;
+          const ly = pts[0].y + (pts[3].y - pts[0].y) * t;
+          const rx = pts[1].x + (pts[2].x - pts[1].x) * t;
+          const ry = pts[1].y + (pts[2].y - pts[1].y) * t;
+          ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
+
+          // Vertical perspective line
+          const tx = pts[0].x + (pts[1].x - pts[0].x) * t;
+          const ty = pts[0].y + (pts[1].y - pts[0].y) * t;
+          const bx = pts[3].x + (pts[2].x - pts[3].x) * t;
+          const by = pts[3].y + (pts[2].y - pts[3].y) * t;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, by); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Quadrilateral border
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      ctx.lineTo(pts[1].x, pts[1].y);
+      ctx.lineTo(pts[2].x, pts[2].y);
+      ctx.lineTo(pts[3].x, pts[3].y);
+      ctx.closePath();
+      ctx.strokeStyle = convex ? '#e8cfa0' : '#ef4444';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // 4 Circular Champagne-Gold Corner Pins
+      pts.forEach((pt, idx) => {
+        const isActive = idx === state.draggingCorner;
+        ctx.save();
+        // Outer halo
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, isActive ? 18 : 14, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? 'rgba(216, 184, 120, 0.34)' : 'rgba(10, 11, 14, 0.55)';
+        ctx.fill();
+
+        // Main champagne ring
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, isActive ? 11 : 9.5, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? '#f6ead2' : 'rgba(18, 20, 26, 0.72)';
+        ctx.fill();
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = convex ? '#e8cfa0' : '#ef4444';
+        ctx.stroke();
+
+        // Center precision dot
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? '#14110b' : '#f6ead2';
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function updateLoupe(cornerIdx, clientX, clientY) {
+      const page = getActivePage();
+      if (!page || cornerIdx < 0) {
+        dom.loupe.classList.remove('visible');
+        return;
+      }
+      const src = getOrientedSourceCanvas(page);
+      const pt = page.corners[cornerIdx];
+      const lCanvas = dom.loupeCanvas;
+      const lctx = lCanvas.getContext('2d');
+      const size = lCanvas.width; // 276px backing for 138px CSS
+      const zoom = 2.7;
+
+      const srcX = pt.x * src.width;
+      const srcY = pt.y * src.height;
+      const sampleW = (size / zoom) / Math.max(0.4, state.cropTransform.scale * 2);
+      const sampleH = sampleW;
+
+      lctx.clearRect(0, 0, size, size);
+      lctx.fillStyle = '#0a0b0e';
+      lctx.fillRect(0, 0, size, size);
+      lctx.drawImage(
+        src,
+        srcX - sampleW / 2, srcY - sampleH / 2, sampleW, sampleH,
+        0, 0, size, size
+      );
+
+      // Draw neighbor edge directions inside loupe so user sees exact corner alignment
+      const prevPt = page.corners[(cornerIdx + 3) % 4];
+      const nextPt = page.corners[(cornerIdx + 1) % 4];
+      const toLoupe = (np) => ({
+        x: size / 2 + ((np.x * src.width - srcX) / sampleW) * size,
+        y: size / 2 + ((np.y * src.height - srcY) / sampleH) * size
+      });
+      const lpPrev = toLoupe(prevPt);
+      const lpNext = toLoupe(nextPt);
+
+      lctx.save();
+      lctx.strokeStyle = 'rgba(232, 207, 160, 0.85)';
+      lctx.lineWidth = 3;
+      lctx.beginPath();
+      lctx.moveTo(lpPrev.x, lpPrev.y);
+      lctx.lineTo(size / 2, size / 2);
+      lctx.lineTo(lpNext.x, lpNext.y);
+      lctx.stroke();
+
+      // Precision crosshair reticle
+      lctx.strokeStyle = '#f6ead2';
+      lctx.lineWidth = 1.8;
+      lctx.beginPath();
+      lctx.moveTo(size / 2 - 22, size / 2); lctx.lineTo(size / 2 - 6, size / 2);
+      lctx.moveTo(size / 2 + 6, size / 2);  lctx.lineTo(size / 2 + 22, size / 2);
+      lctx.moveTo(size / 2, size / 2 - 22); lctx.lineTo(size / 2, size / 2 - 6);
+      lctx.moveTo(size / 2, size / 2 + 6);  lctx.lineTo(size / 2, size / 2 + 22);
+      lctx.stroke();
+      lctx.beginPath();
+      lctx.arc(size / 2, size / 2, 4, 0, Math.PI * 2);
+      lctx.fillStyle = '#d8b878';
+      lctx.fill();
+      lctx.restore();
+
+      // Position loupe offset from finger/pointer without clipping viewport edges
+      const wrapRect = dom.viewportWrap.getBoundingClientRect();
+      const loupeSize = 138;
+      const relX = clientX - wrapRect.left;
+      const relY = clientY - wrapRect.top;
+
+      let left = relX - loupeSize / 2;
+      let top = relY - loupeSize - 34;
+      if (top < 10) {
+        // Flip below or to side if near top edge
+        top = relY + 34;
+        if (top + loupeSize > wrapRect.height - 10) {
+          top = Math.max(10, relY - loupeSize / 2);
+          left = relX > wrapRect.width / 2 ? relX - loupeSize - 36 : relX + 36;
+        }
+      }
+      left = Math.max(10, Math.min(wrapRect.width - loupeSize - 10, left));
+      top = Math.max(10, Math.min(wrapRect.height - loupeSize - 10, top));
+
+      dom.loupe.style.left = `${left}px`;
+      dom.loupe.style.top = `${top}px`;
+      dom.loupeLabel.textContent = CORNER_NAMES[cornerIdx];
+      dom.loupe.classList.add('visible');
+    }
+
+    function getCanvasLocalCoords(e) {
+      const rect = dom.cropCanvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    dom.cropCanvas.addEventListener('pointerdown', (e) => {
+      const page = getActivePage();
+      if (!page || state.step !== 'crop') return;
+      const { x, y } = getCanvasLocalCoords(e);
+      const { offX, offY, drawW, drawH } = state.cropTransform;
+      const hitRadius = e.pointerType === 'touch' ? 42 : 28;
+
+      let bestIdx = -1;
+      let bestDist = hitRadius;
+      page.corners.forEach((p, idx) => {
+        const px = offX + p.x * drawW;
+        const py = offY + p.y * drawH;
+        const d = Math.hypot(x - px, y - py);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+
+      if (bestIdx !== -1) {
+        state.draggingCorner = bestIdx;
+        dom.cropCanvas.setPointerCapture(e.pointerId);
+        renderCropStage();
+        updateLoupe(bestIdx, e.clientX, e.clientY);
+      }
+    });
+
+    dom.cropCanvas.addEventListener('pointermove', (e) => {
+      if (state.draggingCorner === -1) return;
+      const page = getActivePage();
+      if (!page) return;
+      const { x, y } = getCanvasLocalCoords(e);
+      const { offX, offY, drawW, drawH } = state.cropTransform;
+      const nx = Math.max(0, Math.min(1, (x - offX) / drawW));
+      const ny = Math.max(0, Math.min(1, (y - offY) / drawH));
+      page.corners[state.draggingCorner] = { x: nx, y: ny };
+      invalidatePageWarp(page);
+      renderCropStage();
+      updateLoupe(state.draggingCorner, e.clientX, e.clientY);
+    });
+
+    function finishCornerDrag() {
+      if (state.draggingCorner === -1) return;
+      state.draggingCorner = -1;
+      dom.loupe.classList.remove('visible');
+      renderCropStage();
+    }
+
+    dom.cropCanvas.addEventListener('pointerup', finishCornerDrag);
+    dom.cropCanvas.addEventListener('pointercancel', finishCornerDrag);
+
+    /* =========================================================================
+     * 9. STAGE 2 RENDERING & INTERACTION: ENHANCE + BEFORE / AFTER SPLIT
+     * ========================================================================= */
+    function fitCompareStageToViewport(warped) {
+      if (!warped) return;
+      const wrapRect = dom.viewportWrap.getBoundingClientRect();
+      const pad = window.innerWidth <= 600 ? 18 : 34;
+      const availW = Math.max(120, wrapRect.width - pad);
+      const availH = Math.max(120, wrapRect.height - pad);
+      const scale = Math.min(availW / warped.width, availH / warped.height);
+      const cssW = Math.round(warped.width * scale);
+      const cssH = Math.round(warped.height * scale);
+      dom.afterCanvas.style.width = `${cssW}px`;
+      dom.afterCanvas.style.height = `${cssH}px`;
+    }
+
+    function renderEnhanceStage() {
+      const page = getActivePage();
+      if (!page || state.step !== 'enhance') return;
+      const warped = ensurePreviewWarp(page);
+
+      // Draw before (original warped)
+      if (dom.beforeCanvas.width !== warped.width || dom.beforeCanvas.height !== warped.height) {
+        dom.beforeCanvas.width = warped.width;
+        dom.beforeCanvas.height = warped.height;
+      }
+      dom.beforeCanvas.getContext('2d').drawImage(warped, 0, 0);
+
+      // Draw after (enhanced)
+      applyDocumentFilter(warped, page.bgMapPreview, page.filterMode, page.intensity, dom.afterCanvas);
+      fitCompareStageToViewport(warped);
+
+      // Save enhanced preview for filmstrip thumbnail
+      page._lastEnhancedCanvas = dom.afterCanvas;
+      updatePageThumbnail(page, false);
+      updateActiveThumbDom(page);
+
+      updateSplitVisuals();
+      updateHeaderAndMeta();
+    }
+
+    function scheduleEnhanceRender() {
+      if (state.enhanceRaf) cancelAnimationFrame(state.enhanceRaf);
+      state.enhanceRaf = requestAnimationFrame(() => {
+        state.enhanceRaf = 0;
+        renderEnhanceStage();
+      });
+    }
+
+    function updateSplitVisuals() {
+      const page = getActivePage();
+      const showSplit = state.splitEnabled && !state.holdingOriginal && page && page.filterMode !== 'original';
+
+      if (state.holdingOriginal) {
+        dom.beforeLayer.style.clipPath = 'inset(0 0 0 0)';
+        dom.beforeLayer.classList.remove('hidden');
+        dom.compareDivider.classList.add('hidden');
+        dom.tagBefore.classList.remove('hidden');
+        dom.tagBefore.textContent = 'ต้นฉบับดัดตรง';
+        dom.tagAfter.classList.add('hidden');
+        return;
+      }
+
+      if (!showSplit) {
+        dom.beforeLayer.classList.add('hidden');
+        dom.compareDivider.classList.add('hidden');
+        dom.tagBefore.classList.add('hidden');
+        dom.tagAfter.classList.add('hidden');
+        return;
+      }
+
+      const pct = Math.max(2, Math.min(98, state.splitPos * 100));
+      dom.beforeLayer.classList.remove('hidden');
+      dom.beforeLayer.style.clipPath = `inset(0 ${(100 - pct).toFixed(2)}% 0 0)`;
+      dom.compareDivider.classList.remove('hidden');
+      dom.compareDivider.style.left = `${pct.toFixed(2)}%`;
+      dom.tagBefore.classList.remove('hidden');
+      dom.tagBefore.textContent = 'ก่อนล้างเงา';
+      dom.tagAfter.classList.remove('hidden');
+    }
+
+    function updateSplitFromPointer(clientX) {
+      const rect = dom.compareStage.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      state.splitPos = Math.max(0.03, Math.min(0.97, (clientX - rect.left) / rect.width));
+      updateSplitVisuals();
+    }
+
+    dom.compareStage.addEventListener('pointerdown', (e) => {
+      if (!state.splitEnabled || state.step !== 'enhance') return;
+      const page = getActivePage();
+      if (!page || page.filterMode === 'original') return;
+      state.draggingSplit = true;
+      dom.compareStage.setPointerCapture(e.pointerId);
+      updateSplitFromPointer(e.clientX);
+    });
+
+    dom.compareStage.addEventListener('pointermove', (e) => {
+      if (!state.draggingSplit) return;
+      updateSplitFromPointer(e.clientX);
+    });
+
+    dom.compareStage.addEventListener('pointerup', () => { state.draggingSplit = false; });
+    dom.compareStage.addEventListener('pointercancel', () => { state.draggingSplit = false; });
+
+    /* =========================================================================
+     * 10. UI SYNCHRONIZATION & FILMSTRIP RENDERING
+     * ========================================================================= */
+    function updateActiveThumbDom(page) {
+      const card = dom.filmstripTrack.querySelector(`[data-id="${page.id}"] img`);
+      if (card && page.thumbUrl) card.src = page.thumbUrl;
+    }
+
+    function updateHeaderAndMeta() {
+      const total = state.pages.length;
+      const idx = state.pages.findIndex((p) => p.id === state.activeId);
+      const page = getActivePage();
+
+      dom.pageCountLabel.textContent = `ทั้งหมด ${total} หน้า · ลากสลับลำดับได้`;
+      dom.btnExportPdfLabel.textContent = `รวมเป็น PDF ขนาด A4 (${total} หน้า)`;
+      dom.btnMoveLeft.disabled = idx <= 0;
+      dom.btnMoveRight.disabled = idx === -1 || idx >= total - 1;
+
+      if (page) {
+        dom.stagePageBadge.textContent = `หน้า ${idx + 1} / ${total}`;
+        if (state.step === 'crop') {
+          const src = getOrientedSourceCanvas(page);
+          dom.stageDimensions.textContent = `ต้นฉบับ ${src.width} × ${src.height} px`;
+        } else {
+          const warped = page.warpedPreview;
+          const label = page.aspectMode === 'a4' ? 'สัดส่วน A4' : 'สัดส่วนจริง';
+          dom.stageDimensions.textContent = warped
+            ? `${label} · พร้อมส่งออกความละเอียดสูง`
+            : label;
+        }
+      }
+    }
+
+    function renderFilmstrip() {
+      dom.filmstripTrack.innerHTML = '';
+      state.pages.forEach((page, idx) => {
+        const card = document.createElement('div');
+        card.className = 'page-card' + (page.id === state.activeId ? ' active' : '');
+        card.dataset.id = page.id;
+        card.draggable = true;
+        card.setAttribute('role', 'listitem');
+        card.title = `หน้า ${idx + 1}: ${page.name} (ลากเพื่อสลับลำดับ)`;
+
+        const img = document.createElement('img');
+        img.src = page.thumbUrl;
+        img.alt = `หน้า ${idx + 1}`;
+
+        const badge = document.createElement('span');
+        badge.className = 'page-num-badge';
+        badge.textContent = String(idx + 1);
+
+        const del = document.createElement('button');
+        del.className = 'page-del-btn';
+        del.type = 'button';
+        del.title = 'ลบหน้านี้';
+        del.setAttribute('aria-label', `ลบหน้า ${idx + 1}`);
+        del.textContent = '×';
+        del.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          deletePage(page.id);
+        });
+
+        card.addEventListener('click', () => selectPage(page.id));
+
+        // Desktop HTML5 Drag-and-Drop Reorder
+        card.addEventListener('dragstart', (ev) => {
+          state.dragPageId = page.id;
+          card.classList.add('dragging');
+          ev.dataTransfer.effectAllowed = 'move';
+          ev.dataTransfer.setData('text/plain', page.id);
+        });
+        card.addEventListener('dragend', () => {
+          state.dragPageId = null;
+          card.classList.remove('dragging');
+          dom.filmstripTrack.querySelectorAll('.drag-target').forEach((n) => n.classList.remove('drag-target'));
+        });
+        card.addEventListener('dragover', (ev) => {
+          ev.preventDefault();
+          if (state.dragPageId && state.dragPageId !== page.id) {
+            card.classList.add('drag-target');
+          }
+        });
+        card.addEventListener('dragleave', () => card.classList.remove('drag-target'));
+        card.addEventListener('drop', (ev) => {
+          ev.preventDefault();
+          card.classList.remove('drag-target');
+          const fromId = state.dragPageId || ev.dataTransfer.getData('text/plain');
+          reorderPages(fromId, page.id);
+        });
+
+        // Touch long-press / horizontal drag reorder fallback
+        let touchTimer = null;
+        let touchDragging = false;
+        card.addEventListener('touchstart', () => {
+          touchTimer = setTimeout(() => {
+            touchDragging = true;
+            state.dragPageId = page.id;
+            card.classList.add('dragging');
+          }, 260);
+        }, { passive: true });
+        card.addEventListener('touchmove', (ev) => {
+          if (!touchDragging) {
+            clearTimeout(touchTimer);
+            return;
+          }
+          ev.preventDefault();
+          const touch = ev.touches[0];
+          const el = document.elementFromPoint(touch.clientX, touch.clientY);
+          const targetCard = el && el.closest('.page-card');
+          if (targetCard && targetCard.dataset.id && targetCard.dataset.id !== state.dragPageId) {
+            reorderPages(state.dragPageId, targetCard.dataset.id);
+          }
+        }, { passive: false });
+        card.addEventListener('touchend', () => {
+          clearTimeout(touchTimer);
+          touchDragging = false;
+          state.dragPageId = null;
+          card.classList.remove('dragging');
+        });
+
+        card.appendChild(img);
+        card.appendChild(badge);
+        card.appendChild(del);
+        dom.filmstripTrack.appendChild(card);
+      });
+    }
+
+    function syncUI() {
+      const hasPages = state.pages.length > 0;
+      dom.landingView.classList.toggle('hidden', hasPages);
+      dom.studioView.classList.toggle('hidden', !hasPages);
+      dom.desktopStepTabs.classList.toggle('hidden', !hasPages);
+      dom.mobileStepBar.classList.toggle('hidden', !hasPages);
+      dom.btnTopExportPdf.classList.toggle('hidden', !hasPages);
+
+      if (!hasPages) return;
+      const page = getActivePage();
+      if (!page) return;
+
+      const isCrop = state.step === 'crop';
+      // Sync step tabs
+      [dom.tabCrop, dom.mTabCrop].forEach((b) => {
+        b.classList.toggle('active', isCrop);
+        b.setAttribute('aria-selected', String(isCrop));
+      });
+      [dom.tabEnhance, dom.mTabEnhance].forEach((b) => {
+        b.classList.toggle('active', !isCrop);
+        b.setAttribute('aria-selected', String(!isCrop));
+      });
+
+      // Stage visibility
+      dom.cropCanvas.classList.toggle('hidden', !isCrop);
+      dom.compareStage.classList.toggle('hidden', isCrop);
+      dom.cropInspector.classList.toggle('hidden', !isCrop);
+      dom.enhanceInspector.classList.toggle('hidden', isCrop);
+      dom.btnToggleSplit.classList.toggle('hidden', isCrop);
+      dom.btnHoldOriginal.classList.toggle('hidden', isCrop);
+      dom.btnToggleSplit.classList.toggle('active', state.splitEnabled);
+
+      // Sync inspector values
+      dom.ratioA4.classList.toggle('active', page.aspectMode === 'a4');
+      dom.ratioAuto.classList.toggle('active', page.aspectMode === 'auto');
+      dom.intensitySlider.value = String(page.intensity);
+      dom.intensityValue.textContent = `${page.intensity}%`;
+      filterCards.forEach((card) => {
+        const active = card.dataset.mode === page.filterMode;
+        card.classList.toggle('active', active);
+        card.setAttribute('aria-checked', String(active));
+      });
+
+      dom.stageHint.textContent = isCrop
+        ? 'ลากหมุดมุมทั้ง 4 จุดให้ครอบขอบกระดาษ (มีแว่นขยายซูมอัตโนมัติ)'
+        : state.splitEnabled && page.filterMode !== 'original'
+          ? 'ลากเส้นแบ่งสีทองซ้าย-ขวา เพื่อเทียบก่อนและหลังล้างเงา'
+          : 'ปรับโหมดและความเข้มด้านขวาได้แบบเรียลไทม์';
+
+      renderFilmstrip();
+      updateHeaderAndMeta();
+
+      if (isCrop) {
+        dom.loupe.classList.remove('visible');
+        requestAnimationFrame(() => renderCropStage());
+      } else {
+        requestAnimationFrame(() => renderEnhanceStage());
+      }
+    }
+
+    /* =========================================================================
+     * 11. HIGH-RESOLUTION EXPORT (JPG / PNG / WATERMARK-FREE A4 PDF)
+     * ========================================================================= */
+    function renderPageHighRes(page, maxLongEdge = 2339) {
+      const src = getOrientedSourceCanvas(page);
+      const warped = warpPerspective(src, page.corners, page.aspectMode, maxLongEdge);
+      const out = document.createElement('canvas');
+      if (page.filterMode === 'original' && Math.abs(page.intensity - 50) <= 3) {
+        return warped;
+      }
+      const bgMap = computeLocalBackgroundMap(warped);
+      applyDocumentFilter(warped, bgMap, page.filterMode, page.intensity, out);
+      return out;
+    }
+
+    function triggerDownloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function exportCurrentImage(format) {
+      const page = getActivePage();
+      if (!page) return;
+      const idx = state.pages.indexOf(page) + 1;
+      const ext = format === 'png' ? 'png' : 'jpg';
+      const mime = format === 'png' ? 'image/png' : 'image/jpeg';
+
+      setProgress(true, `กำลังบันทึกภาพ ${ext.toUpperCase()} ความละเอียดสูง`, `กำลังประมวลผลหน้า ${idx}...`, 35);
+      await new Promise((r) => setTimeout(r, 30));
+
+      try {
+        const hiCanvas = renderPageHighRes(page, 2339);
+        setProgress(true, `กำลังบันทึกภาพ ${ext.toUpperCase()} ความละเอียดสูง`, 'กำลังเข้ารหัสไฟล์ภาพ...', 85);
+        const blob = await new Promise((resolve) =>
+          hiCanvas.toBlob((b) => resolve(b), mime, format === 'png' ? undefined : 0.94)
+        );
+        const stamp = new Date().toISOString().slice(0, 10);
+        triggerDownloadBlob(blob, `ClearScan_Page${idx}_${stamp}.${ext}`);
+        showToast(`บันทึกหน้า ${idx} เป็น ${ext.toUpperCase()} ความละเอียดสูงแล้ว`);
+      } catch (err) {
+        showToast('เกิดข้อผิดพลาดระหว่างส่งออกภาพ', true);
+      } finally {
+        setProgress(false);
+      }
+    }
+
+    async function exportAllPagesPdf() {
+      if (state.pages.length === 0) return;
+      const total = state.pages.length;
+      setProgress(true, 'กำลังรวมเอกสารเป็นไฟล์ PDF ขนาด A4', `เตรียมประมวลผลทั้งหมด ${total} หน้า...`, 5);
+      await new Promise((r) => setTimeout(r, 30));
+
+      try {
+        const pdfPages = [];
+        for (let i = 0; i < total; i++) {
+          const page = state.pages[i];
+          const pct = Math.round(((i + 0.5) / total) * 85);
+          setProgress(true, 'กำลังรวมเอกสารเป็นไฟล์ PDF ขนาด A4', `กำลังดัดมุมและล้างเงาหน้า ${i + 1} จาก ${total}...`, pct);
+          await new Promise((r) => setTimeout(r, 20));
+
+          const hiCanvas = renderPageHighRes(page, 2100);
+          const dataUrl = hiCanvas.toDataURL('image/jpeg', 0.91);
+          pdfPages.push({
+            jpegBytes: dataUrlToUint8Array(dataUrl),
+            width: hiCanvas.width,
+            height: hiCanvas.height
+          });
+        }
+
+        setProgress(true, 'กำลังประกอบไฟล์ PDF ไร้ลายน้ำ 100%', 'กำลังจัดหน้ากระดาษ A4...', 95);
+        await new Promise((r) => setTimeout(r, 20));
+
+        const pdfBlob = buildA4PdfBlob(pdfPages);
+        const stamp = new Date().toISOString().slice(0, 10);
+        triggerDownloadBlob(pdfBlob, `ClearScan_Document_${stamp}.pdf`);
+        showToast(`ส่งออกไฟล์ PDF A4 (${total} หน้า ไร้ลายน้ำ) สำเร็จ`);
+      } catch (err) {
+        showToast('ไม่สามารถสร้างไฟล์ PDF ได้ กรุณาลองอีกครั้ง', true);
+      } finally {
+        setProgress(false);
+      }
+    }
+
+    /* =========================================================================
+     * 12. FILE IMPORT & LIVE CAMERA CAPTURE
+     * ========================================================================= */
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      let added = 0;
+      let rejected = 0;
+      let firstAddedId = null;
+
+      setProgress(true, 'กำลังตรวจสอบและนำเข้าภาพ', `กำลังตรวจโครงสร้างไฟล์ภาพ (${files.length} ไฟล์)...`, 15);
+      await new Promise((r) => setTimeout(r, 20));
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        setProgress(true, 'กำลังตรวจสอบและนำเข้าภาพ', `ไฟล์ที่ ${i + 1}/${files.length}: ${file.name}`, Math.round(((i + 1) / files.length) * 90));
+        try {
+          const valid = await validateImageMagicBytes(file);
+          if (!valid) {
+            rejected++;
+            continue;
+          }
+          const page = await addImageBlobAsPage(file, file.name);
+          if (!firstAddedId) firstAddedId = page.id;
+          added++;
+        } catch (_) {
+          rejected++;
+        }
+      }
+
+      setProgress(false);
+
+      if (added > 0) {
+        state.activeId = firstAddedId;
+        state.step = 'crop';
+        syncUI();
+        showToast(`นำเข้าเอกสาร ${added} หน้าเรียบร้อย`);
+      }
+      if (rejected > 0) {
+        showToast(`ปฏิเสธ ${rejected} ไฟล์ที่ไม่ใช่ภาพ JPG/PNG/WebP ที่ถูกต้อง`, true);
+      }
+    }
+
+    async function openCameraModal() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        dom.cameraFallbackInput.click();
+        return;
+      }
+      state.cameraShots = 0;
+      dom.cameraShotCount.textContent = '0';
+      dom.cameraModal.classList.remove('hidden');
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStream();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: state.cameraFacing },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          },
+          audio: false
+        });
+        state.cameraStream = stream;
+        dom.cameraVideo.srcObject = stream;
+      } catch (err) {
+        closeCameraModal();
+        showToast('ไม่สามารถเปิดกล้องสดได้ กำลังเปิดตัวเลือกกล้องของเครื่อง', true);
+        dom.cameraFallbackInput.click();
+      }
+    }
+
+    function stopCameraStream() {
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach((t) => t.stop());
+        state.cameraStream = null;
+      }
+      dom.cameraVideo.srcObject = null;
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      dom.cameraModal.classList.add('hidden');
+      if (state.pages.length > 0 && !state.activeId) {
+        state.activeId = state.pages[state.pages.length - 1].id;
+      }
+      syncUI();
+    }
+
+    async function captureCameraFrame() {
+      const video = dom.cameraVideo;
+      if (!video.videoWidth || !video.videoHeight) return;
+      const snap = document.createElement('canvas');
+      snap.width = video.videoWidth;
+      snap.height = video.videoHeight;
+      snap.getContext('2d').drawImage(video, 0, 0);
+      const blob = await new Promise((resolve) => snap.toBlob(resolve, 'image/jpeg', 0.94));
+      const page = await addImageBlobAsPage(blob, `ถ่ายจากกล้อง ${state.pages.length + 1}`);
+      state.activeId = page.id;
+      state.step = 'crop';
+      state.cameraShots++;
+      dom.cameraShotCount.textContent = String(state.cameraShots);
+      showToast(`ถ่ายเอกสารหน้าที่ ${state.pages.length} แล้ว`);
+    }
+
+    /* =========================================================================
+     * 13. EVENT LISTENERS
+     * ========================================================================= */
+    dom.btnPickFiles.addEventListener('click', () => dom.fileInput.click());
+    dom.btnAddFiles.addEventListener('click', () => dom.fileInput.click());
+    dom.btnOpenCamera.addEventListener('click', openCameraModal);
+    dom.btnAddCamera.addEventListener('click', openCameraModal);
+
+    dom.fileInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    dom.cameraFallbackInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    // Drag & Drop onto landing dropzone and studio view
+    ['dragenter', 'dragover'].forEach((evt) => {
+      dom.dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dom.dropzone.classList.add('drag-over');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      dom.dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dom.dropzone.classList.remove('drag-over');
+      });
+    });
+    dom.dropzone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    // Also accept image file drops directly onto the active studio workspace
+    window.addEventListener('dragover', (e) => {
+      if (state.dragPageId) return;
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        e.preventDefault();
+      }
+    });
+    window.addEventListener('drop', (e) => {
+      if (state.dragPageId) return;
+      if (dom.dropzone.contains(e.target)) return;
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        e.preventDefault();
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    // Demo document button
+    dom.btnLoadDemo.addEventListener('click', async () => {
+      setProgress(true, 'กำลังสร้างภาพเอกสารตัวอย่าง', 'จำลองภาพถ่ายเอียงพร้อมเงาโคมไฟ ลายเซ็น และตรายาง...', 40);
+      await new Promise((r) => setTimeout(r, 25));
+      try {
+        const blob = await generateDemoDocumentBlob();
+        const page = await addImageBlobAsPage(blob, 'เอกสารตัวอย่าง_มีเงามือ.jpg');
+        state.activeId = page.id;
+        state.step = 'crop';
+        syncUI();
+        showToast('โหลดเอกสารตัวอย่างพร้อมใช้งาน ลองลากมุมหรือกดดัดตรงได้ทันที');
+      } finally {
+        setProgress(false);
+      }
+    });
+
+    // Step switchers
+    function switchStep(nextStep) {
+      const page = getActivePage();
+      if (!page) return;
+      if (nextStep === 'enhance' && !isConvexQuad(page.corners)) {
+        showToast('กรุณาจัดมุมทั้ง 4 จุดไม่ให้เส้นขอบตัดกันก่อนดัดภาพ', true);
+        return;
+      }
+      state.step = nextStep;
+      syncUI();
+    }
+
+    dom.tabCrop.addEventListener('click', () => switchStep('crop'));
+    dom.mTabCrop.addEventListener('click', () => switchStep('crop'));
+    dom.tabEnhance.addEventListener('click', () => switchStep('enhance'));
+    dom.mTabEnhance.addEventListener('click', () => switchStep('enhance'));
+    dom.btnApplyWarp.addEventListener('click', () => switchStep('enhance'));
+    dom.btnBackToCrop.addEventListener('click', () => switchStep('crop'));
+
+    // Aspect ratio toggle
+    function setAspectMode(mode) {
+      const page = getActivePage();
+      if (!page) return;
+      page.aspectMode = mode;
+      invalidatePageWarp(page);
+      dom.ratioA4.classList.toggle('active', mode === 'a4');
+      dom.ratioAuto.classList.toggle('active', mode === 'auto');
+      showToast(mode === 'a4' ? 'ตั้งค่าสัดส่วนมาตรฐาน A4' : 'ตั้งค่าตามสัดส่วนกระดาษจริง');
+    }
+
+    dom.ratioA4.addEventListener('click', () => setAspectMode('a4'));
+    dom.ratioAuto.addEventListener('click', () => setAspectMode('auto'));
+
+    // Auto-detect & Reset corners
+    dom.btnAutoDetect.addEventListener('click', () => {
+      const page = getActivePage();
+      if (!page) return;
+      page.corners = detectDocumentCorners(getOrientedSourceCanvas(page));
+      invalidatePageWarp(page);
+      renderCropStage();
+      showToast('ตรวจจับขอบกระดาษอัตโนมัติแล้ว');
+    });
+
+    dom.btnResetCorners.addEventListener('click', () => {
+      const page = getActivePage();
+      if (!page) return;
+      page.corners = [
+        { x: 0.02, y: 0.02 },
+        { x: 0.98, y: 0.02 },
+        { x: 0.98, y: 0.98 },
+        { x: 0.02, y: 0.98 }
+      ];
+      invalidatePageWarp(page);
+      renderCropStage();
+    });
+
+    // Rotate buttons
+    dom.btnRotateCCW.addEventListener('click', () => rotateActivePage(-90));
+    dom.btnRotateCW.addEventListener('click', () => rotateActivePage(90));
+
+    // Before / After toggle & hold original
+    dom.btnToggleSplit.addEventListener('click', () => {
+      state.splitEnabled = !state.splitEnabled;
+      dom.btnToggleSplit.classList.toggle('active', state.splitEnabled);
+      updateSplitVisuals();
+      dom.stageHint.textContent = state.splitEnabled
+        ? 'ลากเส้นแบ่งสีทองซ้าย-ขวา เพื่อเทียบก่อนและหลังล้างเงา'
+        : 'กำลังแสดงผลลัพธ์เต็มหน้าจอ';
+    });
+
+    const startHold = () => { state.holdingOriginal = true; updateSplitVisuals(); };
+    const endHold = () => { state.holdingOriginal = false; updateSplitVisuals(); };
+    dom.btnHoldOriginal.addEventListener('pointerdown', startHold);
+    dom.btnHoldOriginal.addEventListener('pointerup', endHold);
+    dom.btnHoldOriginal.addEventListener('pointerleave', endHold);
+    dom.btnHoldOriginal.addEventListener('pointercancel', endHold);
+
+    // Filter mode selection
+    filterCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const page = getActivePage();
+        if (!page) return;
+        page.filterMode = card.dataset.mode;
+        filterCards.forEach((c) => {
+          const active = c === card;
+          c.classList.toggle('active', active);
+          c.setAttribute('aria-checked', String(active));
+        });
+        scheduleEnhanceRender();
+      });
+    });
+
+    // Intensity slider (live real-time update)
+    dom.intensitySlider.addEventListener('input', (e) => {
+      const page = getActivePage();
+      if (!page) return;
+      page.intensity = Number(e.target.value);
+      dom.intensityValue.textContent = `${page.intensity}%`;
+      scheduleEnhanceRender();
+    });
+
+    // Apply current filter to all pages
+    dom.btnApplyAllPages.addEventListener('click', () => {
+      const cur = getActivePage();
+      if (!cur) return;
+      state.pages.forEach((p) => {
+        p.filterMode = cur.filterMode;
+        p.intensity = cur.intensity;
+      });
+      showToast(`นำโหมดและความเข้มนี้ไปใช้กับทั้ง ${state.pages.length} หน้าแล้ว`);
+    });
+
+    // Export actions
+    dom.btnDownloadJpg.addEventListener('click', () => exportCurrentImage('jpg'));
+    dom.btnDownloadPng.addEventListener('click', () => exportCurrentImage('png'));
+    dom.btnExportPdf.addEventListener('click', exportAllPagesPdf);
+    dom.btnTopExportPdf.addEventListener('click', exportAllPagesPdf);
+
+    // Page reorder buttons
+    dom.btnMoveLeft.addEventListener('click', () => moveActivePage(-1));
+    dom.btnMoveRight.addEventListener('click', () => moveActivePage(1));
+
+    // Camera modal controls
+    dom.btnCloseCamera.addEventListener('click', closeCameraModal);
+    dom.btnCameraDone.addEventListener('click', closeCameraModal);
+    dom.btnShutter.addEventListener('click', captureCameraFrame);
+    dom.btnSwitchCamera.addEventListener('click', () => {
+      state.cameraFacing = state.cameraFacing === 'environment' ? 'user' : 'environment';
+      startCameraStream();
+    });
+
+    // Privacy modal controls
+    dom.btnPrivacyInfo.addEventListener('click', () => dom.privacyModal.classList.remove('hidden'));
+    dom.btnClosePrivacy.addEventListener('click', () => dom.privacyModal.classList.add('hidden'));
+    dom.privacyModal.addEventListener('click', (e) => {
+      if (e.target === dom.privacyModal) dom.privacyModal.classList.add('hidden');
+    });
+
+    // Responsive resize redraw
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (state.pages.length === 0) return;
+        if (state.step === 'crop') {
+          renderCropStage();
+        } else {
+          const p = getActivePage();
+          if (p && p.warpedPreview) fitCompareStageToViewport(p.warpedPreview);
+        }
+      }, 80);
+    });
+  })();
+  </script>
+</body>
+</html>
